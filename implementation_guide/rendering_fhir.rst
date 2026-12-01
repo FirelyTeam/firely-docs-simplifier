@@ -44,7 +44,7 @@ The following widgets embed Simplifier content. Most take a canonical URL (or a 
 Tree and render properties
 --------------------------
 
-The ``tree``, ``dict`` and ``table`` widgets accept properties that control how they render a profile. Two of them work in pairs: ``modes`` and ``filters`` show a control the reader can use (the form buttons and the filter menu), and ``modes-selected`` and ``filters-selected`` say what the widget starts with.
+The ``tree``, ``dict`` and ``table`` widgets accept properties that control how they render a profile. Two of them work in pairs: ``view-modes`` and ``view-filters`` show a control the reader can use (the view buttons and the filter menu), and ``view-modes-selected`` and ``view-filters-selected`` say what the widget starts with.
 
 - Form: show the ``diff``, ``snap`` (or ``snapshot``), or ``hybrid`` form of the resource. The views are explained under :ref:`resource rendering <resource-rendering>`.
 
@@ -54,35 +54,47 @@ The ``tree``, ``dict`` and ``table`` widgets accept properties that control how 
      {{dict:http://hl7.org/fhir/StructureDefinition/Patient, snap}}
      {{table:http://hl7.org/fhir/StructureDefinition/Patient, hybrid}}
 
-- ``modes`` (or ``modes: yes``): show the ``diff``, ``snap``, and ``hybrid`` buttons, so the reader can switch between them. ``modes: no`` leaves them out again. Once the reader picks a view, their choice is remembered in a browser cookie and the buttons start with it, on this page and the next; without one they start in ``snap``. ``modes`` only takes ``yes`` or ``no``; the form to start with goes in ``modes-selected``. ``show common`` is in the filter menu (``filters``).
+- ``view-modes`` (or ``view-modes: yes``): show the ``diff``, ``snap``, and ``hybrid`` buttons, so the reader can switch between them. ``view-modes: no`` leaves them out again. Once the reader picks a view, their choice is remembered in a browser cookie and the buttons start with it, on this page and the next; without one they start in ``snap``. ``view-modes`` only takes ``yes`` or ``no``; the form to start with goes in ``view-modes-selected``. ``show common`` is in the filter menu (``view-filters``).
 
   ::
 
-     {{tree:http://hl7.org/fhir/StructureDefinition/Patient, modes}}
+     {{tree:http://hl7.org/fhir/StructureDefinition/Patient, view-modes}}
 
-- ``modes-selected``: the form to start with, ``diff``, ``hybrid`` or ``snap``. Unlike a form property, it replaces the view the reader chose before, as ``filters-selected`` does for the filters; with ``modes`` the reader can still switch. Without ``modes`` the widget shows that form, and the reader cannot switch.
-
-  ::
-
-     {{tree:http://hl7.org/fhir/StructureDefinition/Patient, modes, modes-selected: diff}}
-
-- ``filters`` (or ``filters: yes``): add the filter menu: ``show common`` and the trait filters, as on the resource pages (see :ref:`resource rendering <resource-rendering>`). With ``modes`` it comes after the form buttons; without, it is on its own and the rendering keeps its form. ``filters: no`` leaves it out again, e.g. for one widget on a page that turns it on for all. ``filters`` only takes ``yes`` or ``no``; the filters to start with go in ``filters-selected``.
+- ``view-modes-selected``: the form to start with, ``diff``, ``hybrid`` or ``snap``. Unlike a form property, it replaces the view the reader chose before, as ``view-filters-selected`` does for the filters; with ``view-modes`` the reader can still switch. Without ``view-modes`` the widget shows that form, and the reader cannot switch.
 
   ::
 
-     {{tree:http://hl7.org/fhir/StructureDefinition/Patient, modes, filters}}
-     {{dict:http://hl7.org/fhir/StructureDefinition/Patient, diff, filters}}
+     {{tree:http://hl7.org/fhir/StructureDefinition/Patient, view-modes, view-modes-selected: diff}}
 
-- ``filters-selected``: start with these filters selected, separated by a space (a comma separates the widget's properties). With ``filters`` the filter menu shows them checked, and the reader can change them; without, the rendering simply shows only the elements that match. They replace the filters the reader chose before. The filters are ``mandatory``, ``binding``, ``invariant``, ``mustsupport``, ``modifier`` and ``mapping``, and the FHIRPath filters of the page (see `FHIRPath filters`_). An unknown name shows an error with the names you can use.
+- ``view-filters`` (or ``view-filters: yes``): add the filters the reader can use, as on the resource pages (see :ref:`resource rendering <resource-rendering>`): the filter menu, and the obligations filter next to it. With ``view-modes`` they come after the view buttons; without, they are on their own and the rendering keeps its form. ``view-filters: no`` leaves them out again, e.g. for one widget on a page that turns them on for all. Instead of ``yes`` you can name the filters to offer, separated by a space:
+
+  - ``all``: all of them, as ``yes``.
+  - ``default``: ``show common`` and the trait filters.
+  - ``custom``: the page's custom filters (see `Custom filters`_). On its own, the menu has only these, without ``show common``; on a page without custom filters there is no menu.
+  - ``obligation``: the obligations filter (see `Obligations filter`_).
+
+  ``yes``, ``all`` and ``no`` stand alone. The filters to start with go in ``view-filters-selected``.
 
   ::
 
-     {{dict:http://hl7.org/fhir/StructureDefinition/Patient, filters-selected: mustsupport binding}}
-     {{tree:http://hl7.org/fhir/StructureDefinition/Patient, modes, filters, filters-selected: mandatory}}
+     {{tree:http://hl7.org/fhir/StructureDefinition/Patient, view-modes, view-filters}}
+     {{dict:http://hl7.org/fhir/StructureDefinition/Patient, diff, view-filters}}
+     {{tree:http://hl7.org/fhir/StructureDefinition/Patient, view-filters: default obligation}}
 
-With ``modes`` or ``modes-selected`` on the widget, its page or the guide, the older ``buttons`` and the form properties (``diff``, ``hybrid``, ``snap``) are ignored. Without them these work as before: ``buttons`` shows the form buttons, with a ``show common`` button when the widget has no ``filters`` or ``filters-selected``, and a form property sets the view the buttons start with until the reader picks one; once picked, the reader's choice wins over the form property.
+- ``view-filters-selected``: start with these filters selected, separated by a space (a comma separates the widget's properties). With ``view-filters`` the menu shows them checked, and the reader can change them; without, the rendering simply shows only the elements that match. They replace the filters the reader chose before. The filters are ``mandatory``, ``binding``, ``invariant``, ``mustsupport``, ``modifier`` and ``mapping``, the custom filters of the page (see `Custom filters`_), and ``obligation`` (see `Obligations filter`_ for the actors and codes to start with). An unknown name shows an error with the names you can use. ``view-filters-selected: none`` starts with every filter off instead of the reader's last choice; ``view-filters-selected: last`` starts with the reader's last choice, as without the property.
 
-Without a form property or ``modes-selected``, the ``tree`` shows the ``snap`` form, and with ``modes``, the filter menu or filters to start with the ``dict`` and ``table`` start in ``snap`` as well. A ``dict`` or ``table`` with none of these shows every element, as it did before these properties existed. A property in the page header, or in the guide's ``variables.yaml``, applies to every widget on the page; one on the widget itself overrides it.
+  ::
+
+     {{dict:http://hl7.org/fhir/StructureDefinition/Patient, view-filters-selected: mustsupport binding}}
+     {{tree:http://hl7.org/fhir/StructureDefinition/Patient, view-modes, view-filters, view-filters-selected: mandatory}}
+
+  A filter to start with that the menu does not offer, e.g. ``mustsupport`` with ``view-filters: custom``, stays on and the reader cannot turn it off. The filters the reader checks in the menu then show the elements that match it or one of them.
+
+With ``view-modes`` or ``view-modes-selected`` on the widget, its page or the guide, the older ``buttons`` and the form properties (``diff``, ``hybrid``, ``snap``) are ignored. Without them these work as before: ``buttons`` shows the form buttons, with a ``show common`` button when the widget has no ``view-filters`` or ``view-filters-selected``, and a form property sets the view the buttons start with until the reader picks one; once picked, the reader's choice wins over the form property.
+
+Without a form property or ``view-modes-selected``, the ``tree`` shows the ``snap`` form, and with ``view-modes``, the filters or filters to start with the ``dict`` and ``table`` start in ``snap`` as well. A ``dict`` or ``table`` with none of these shows every element, as it did before these properties existed. A property in the page header, or in the guide's ``variables.yaml``, applies to every widget on the page; one on the widget itself overrides it.
+
+The filters to start with are taken as a whole: from the widget when it has ``view-filters-selected`` or one of its ``view-filters-selected.obligation`` properties, else from its page, else from the guide. They are not combined, so a widget with ``view-filters-selected: mustsupport`` does not start with the actors its page picks; give them on the widget as well.
 
 - ``expand``: fully expand the tree, or give a number for the level of expansion.
 
@@ -97,15 +109,54 @@ Without a form property or ``modes-selected``, the ``tree`` shows the ``snap`` f
 
      {{tree:http://hl7.be/fhir/be/StructureDefinition/Patient, lang: fr-BE}}
 
-FHIRPath filters
-----------------
+Obligations filter
+------------------
 
-Besides the built-in filters, you can define filters of your own with a FHIRPath expression, under ``filters-fhirpath`` in the page header or in the guide's ``variables.yaml``. Each filter has a name of your own, which you use with ``filters-selected``:
+Profiles can state `obligations <https://hl7.org/fhir/extensions/StructureDefinition-obligation.html>`__ for their elements: what an actor, such as a sender or a receiver, has to do with them. With ``view-filters`` (or ``view-filters: obligation``) the widget gets an ``obligations`` button next to the filter menu. Its menu has:
+
+- ``any obligations``: check it to see only the elements with an obligation.
+- A checkbox per actor, and per obligation code, e.g. ``SHALL:populate``. Check some to see only the elements with an obligation for one of the checked actors and with one of the checked codes, both in the same obligation.
+- ``(all)``, first among the actors, when the profile has an obligation without an actor. Such an obligation is for all actors, so it also shows when you check an actor; check ``(all)`` on its own to see only those.
+
+Each shows how many elements it matches in the current view. The obligations filter and the filter menu work together: an element has to match both. In the ``diff`` view only the obligations the profile itself adds count.
+
+The reader's choice is remembered, as the filter menu's is. On another profile the actors and codes it does not have are left out; when none of the checked actors, or none of the checked codes, is left, the obligations filter starts off.
+
+To start with the obligations filter, use ``view-filters-selected``:
+
+::
+
+   {{tree:http://example.org/fhir/StructureDefinition/my-patient, view-filters, view-filters-selected: obligation}}
+   {{tree:http://example.org/fhir/StructureDefinition/my-patient, view-filters, view-filters-selected.obligation.actor: sender receiver}}
+   {{dict:http://example.org/fhir/StructureDefinition/my-patient, view-filters-selected.obligation.actor: (all), view-filters-selected.obligation.code: SHALL:populate}}
+
+- ``view-filters-selected: obligation`` (or ``view-filters-selected.obligation: yes``): on, with no actor or code checked.
+- ``view-filters-selected.obligation.actor``: the actors to start with, each its canonical URL or the last part of it (``sender`` for ``https://example.org/fhir/ActorDefinition/sender``), or ``(all)`` for the obligations without an actor.
+- ``view-filters-selected.obligation.code``: the obligation codes to start with, e.g. ``SHALL:populate``.
+
+Separate the values with a space, and put a value with a space in it in quotes. In the page header the properties can also be nested:
 
 ::
 
    ---
-   filters-fhirpath:
+   view-filters-selected:
+     mustsupport: yes
+     obligation:
+       actor: [sender, (all)]
+       code: [SHALL:populate]
+   ---
+
+An actor or code the profile does not have is kept: the menu shows it checked, so the reader sees why few or no elements show.
+
+Custom filters
+--------------
+
+Besides the built-in filters, you can define filters of your own with a FHIRPath expression, under ``custom-view-filters`` in the page header or in the guide's ``variables.yaml``. Each filter has a name of your own, which you use with ``view-filters-selected``:
+
+::
+
+   ---
+   custom-view-filters:
      required:
        expression: "binding.strength = 'required'"
        name: required binding
@@ -113,57 +164,22 @@ Besides the built-in filters, you can define filters of your own with a FHIRPath
      fixedvalue: "(fixed | pattern).exists()"
    ---
 
-   {{dict:http://example.org/fhir/StructureDefinition/my-patient, filters-selected: required}}
-   {{tree:http://example.org/fhir/StructureDefinition/my-patient, modes, filters}}
+   {{dict:http://example.org/fhir/StructureDefinition/my-patient, view-filters-selected: required}}
+   {{tree:http://example.org/fhir/StructureDefinition/my-patient, view-modes, view-filters}}
 
 - ``expression``: the FHIRPath expression. Write it alone, as ``fixedvalue`` above, when the filter needs nothing else. Quote it, so that commas and colons in it are no problem.
 - ``name``: its caption in the filter menu; by default the filter's name (``required``).
 - ``description``: its tooltip in the filter menu, with the expression after it.
 
-The filter menu shows the page's FHIRPath filters after the built-in ones, below a line.
+The filter menu shows the page's custom filters after the built-in ones, below a line; ``view-filters: custom`` shows only them.
 
-**In the header and on a widget.** The header nests a filter's properties under ``filters-fhirpath:``. A widget cannot nest, so it writes each property on its own, joined by dots: ``filters-fhirpath.<filter>.<property>: <value>``. The filter's own value, ``filters-fhirpath.<filter>``, is its expression.
-
-In the page header or ``variables.yaml``:
-
-::
-
-   filters-fhirpath:
-     <filter>:
-       expression: "<FHIRPath>"
-       name: <caption>
-       description: <tooltip>
-     <filter>: "<FHIRPath>"
-
-On a widget:
-
-::
-
-   {{dict:..., filters-fhirpath.<filter>.expression: <FHIRPath>, filters-fhirpath.<filter>.name: <caption>, filters-selected: <filter>}}
-   {{dict:..., filters-fhirpath.<filter>: <FHIRPath>, filters-selected: <filter>}}
-
-For example, these define the same filter, in the header and on a widget:
-
-::
-
-   ---
-   filters-fhirpath:
-     required:
-       expression: "binding.strength = 'required'"
-       name: required binding
-   ---
-
-   {{dict:..., filters-fhirpath.required: binding.strength = 'required', filters-fhirpath.required.name: required binding, filters-selected: required}}
-
-A property on the widget wins over the same property in the header, so a widget can also change one property of the page's filter, e.g. ``{{dict:..., filters-fhirpath.required.name: required, filters-selected: required}}``. On a widget an expression cannot contain a comma, which separates the widget's properties; put such an expression in the header.
-
-Other characters in a widget's expression are read as written, also those that Markdown uses, such as ``*``, ``_`` and ``$``, and also in a table or an HTML block. Put the widget in the page's text, not in a code span or code block: a widget there still renders, but its FHIRPath filter shows an error that its expression is not valid. To show the syntax of a widget on a page, leave out the ``{{`` and ``}}``, as a widget always renders, also in code.
+A widget cannot define a custom filter: it picks the page's filters with ``view-filters-selected``. A ``custom-view-filters`` property on a widget shows an error that says where to define it.
 
 An expression is evaluated on each element (an ElementDefinition), and the filter matches the elements it is true for, e.g. ``min >= 1``, ``binding.strength = 'required'`` or ``mustSupport = true and min >= 1``. For a condition across elements, write an expression on the profile instead: one that starts from its ``snapshot`` and selects the elements, e.g. ``snapshot.element.where((fixed | pattern).exists())``. Any expression that goes to ``snapshot`` is evaluated this way, also through a variable such as ``%resource``: on each element, ``%resource`` is that element itself, not the profile. This one selects the elements with a child that must be present:
 
 ::
 
-   filters-fhirpath:
+   custom-view-filters:
      mandatorychild:
        expression: "defineVariable('parents', snapshot.element.where(min >= 1 and id.contains('.')).select(id.replaceMatches('[.][^.]+$', ''))).snapshot.element.where(id in %parents)"
        name: has mandatory child
@@ -173,7 +189,7 @@ Good to know:
 - A filter's name has only letters, digits, ``-`` and ``_``. It cannot be one of the built-in filters' names, nor end in ``-diff``.
 - An expression that does not compile shows an error in the widgets that use filters. An expression that fails on an element (e.g. ``single()`` on two values) does not match it. A misspelled element name is no error in FHIRPath: the filter then matches nothing.
 - Prohibited elements (``max`` set to ``0``), and the elements in them, never match a filter.
-- Evaluating FHIRPath on every element takes more time than the built-in filters. Keep the number of FHIRPath filters on a page small.
+- Evaluating FHIRPath on every element takes more time than the built-in filters. Keep the number of custom filters on a page small.
 
 Try an expression in the `FHIRPath playground <https://simplifier.net/fhirpath>`__ first: for a StructureDefinition, its ``Filtered tree`` tab shows the tree with the expression as a filter, how many elements match, how long that took, and warnings about the expression.
 
