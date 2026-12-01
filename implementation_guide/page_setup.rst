@@ -23,23 +23,23 @@ The YAML header of a page (the part between the ``---`` lines) sets properties t
 - **expand**: ``1``, ``2``, ... expands resource trees to that depth; ``yes`` expands fully. Works for StructureDefinitions and example instances.
 - **lang**: sets the page language; all language-aware renderers pick it up automatically.
 
-Any property that a rendering widget understands (such as ``modes``, ``modes-selected``, ``diff``, ``hybrid``, ``filters``, ``filters-selected``, ``filters-extension``, ``filters-selected.obligation.actor``) can also be set in the header. In a widget such a property can stand alone (``{{tree, modes, diff}}``). In the header it always needs a value, ``yes`` (or ``no``): ``modes:`` or ``filters:`` without a value (or with an empty ``{}``) shows an error in the widgets, as on a widget. Several values are separated by spaces, as on a widget; a YAML list only works for the values of an extension filter's field, such as ``filters-selected.obligation.actor`` (see :ref:`the widget properties <ig_rendering_fhir>`):
+Any property that a rendering widget understands (such as ``view-modes``, ``view-modes-selected``, ``diff``, ``hybrid``, ``view-filters``, ``view-filters-selected``, ``view-filters-selected.obligation.actor``) can also be set in the header. In a widget such a property can stand alone (``{{tree, view-modes, diff}}``). In the header it always needs a value, ``yes`` (or ``no``): ``view-modes:`` or ``view-filters:`` without a value (or with an empty ``{}``) shows an error in the widgets, as on a widget. Several values are separated by spaces, as on a widget; a YAML list only works for the values of the obligations filter's fields, such as ``view-filters-selected.obligation.actor`` (see :ref:`the widget properties <ig_rendering_fhir>`):
 
 ::
 
    ---
-   modes: yes
-   modes-selected: diff
-   filters: yes
-   filters-selected: mustsupport binding
+   view-modes: yes
+   view-modes-selected: diff
+   view-filters: yes
+   view-filters-selected: mustsupport binding
    ---
 
-A property can also hold properties of its own, e.g. the FHIRPath filters of the page (see :ref:`the widget properties <ig_rendering_fhir>`):
+A property can also hold properties of its own, e.g. the custom filters of the page, which can only be defined in the header or in the guide's ``variables.yaml`` (see :ref:`the widget properties <ig_rendering_fhir>`):
 
 ::
 
    ---
-   filters-fhirpath:
+   custom-view-filters:
      required:
        expression: "binding.strength = 'required'"
        name: required binding
