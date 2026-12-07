@@ -106,6 +106,54 @@ settings.style
 
 Your style's own folder is always included, but only its images and its ``.css``, ``.html`` and ``.style`` files.
 
+The folders you can link to and include are the ones Simplifier provides under ``styles/dependencies``:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 45 25
+
+   * - Folder
+     - Files
+     - Used by
+   * - ``common``
+     - ``main.min.css``, ``dynamicBanner.min.js``, ``favicon.ico``
+     - all styles
+   * - ``rendering``
+     - ``rendering.min.css``, ``baseTreetable.min.js``, ``stu3TreeTable.min.js``, ``questionnaire.min.js``
+     - all styles
+   * - ``mermaid@11.15.0``
+     - ``mermaid.min.js``
+     - all styles
+   * - ``jquery@2.1.1``
+     - ``jquery.min.js``, ``jquery.js``
+     - Two Level Menu, TreeTable, Ballotable
+   * - ``jquery@3.7.0``
+     - ``jquery.min.js``
+     - FHIR Guide Base Template, HL7
+   * - ``bootstrap@3.3.6``
+     - ``bootstrap.min.css``, ``bootstrap.min.js`` (and unminified)
+     - Two Level Menu, TreeTable, Ballotable
+   * - ``bootstrap@3.4.1``
+     - ``bootstrap-fhir.css``, ``bootstrap.min.js``
+     - FHIR Guide Base Template, HL7
+   * - ``jqueryui@1.11.1``
+     - ``jquery-ui.css`` (only the stylesheet)
+     - FHIR Guide Base Template, HL7
+   * - ``prism@1.21.0``
+     - ``prism.css``, ``prism.min.js``, for code highlighting
+     - FHIR Guide Base Template, HL7
+   * - ``anchorjs@4.1.0``
+     - ``anchor.min.js``, for links to headings
+     - FHIR Guide Base Template, HL7
+   * - ``clipboard@2.0.0``
+     - ``clipboard.min.js``, for copy buttons
+     - FHIR Guide Base Template, HL7
+   * - ``hl7-custom``
+     - ``custom.js``, the scripts of the HL7 layout
+     - FHIR Guide Base Template, HL7
+
+``common`` and ``rendering`` are loaded by ``{{ simplifier-rendering-dependencies }}``; include them, but don't link their files yourself.
+
 If ``settings.style`` is not valid JSON, the style is left out of the list of styles. Check the commas and quotes after editing it.
 
 style.css
