@@ -45,72 +45,137 @@ The following widgets embed Simplifier content. Most take a canonical URL (or a 
 Tree and render properties
 --------------------------
 
-The ``tree``, ``dict`` and ``table`` widgets accept properties that control how they render a profile. Two of them work in pairs: ``view-modes`` and ``view-filters`` show a control the reader can use (the view buttons and the filter menu), and ``view-modes-selected`` and ``view-filters-selected`` say what the widget starts with.
+The ``tree``, ``dict`` and ``table`` widgets accept properties that control how they render a profile:
 
-- Form: show the ``diff``, ``snap`` (or ``snapshot``), or ``hybrid`` form of the resource. The views are explained under :ref:`resource rendering <resource-rendering>`.
+.. list-table::
+   :header-rows: 1
+   :widths: 25 30 45
 
-  ::
+   * - Property
+     - Values
+     - What it does
+   * - ``view-modes``
+     - ``yes``, ``no``
+     - Shows the ``diff``, ``hybrid`` and ``snap`` buttons.
+   * - ``view-modes-selected``
+     - ``diff``, ``hybrid``, ``snap``
+     - The view to start in.
+   * - ``view-filters``
+     - ``yes`` (or ``all``), ``default``, ``custom``, ``obligation``, ``no``
+     - Shows the filter menu and the obligations filter.
+   * - ``view-filters-selected``
+     - filter names, ``none``, ``last``
+     - The filters to start with.
+   * - ``expand``
+     - ``yes`` or a number
+     - How far the tree is expanded.
+   * - ``lang``
+     - a language code
+     - The language of the rendering.
 
-     {{tree:http://hl7.org/fhir/StructureDefinition/Patient, diff}}
-     {{dict:http://hl7.org/fhir/StructureDefinition/Patient, snap}}
-     {{table:http://hl7.org/fhir/StructureDefinition/Patient, hybrid}}
+``view-modes`` and ``view-filters`` show a control the reader can use; ``view-modes-selected`` and ``view-filters-selected`` say what the widget starts with. The older ``diff``, ``hybrid``, ``snap`` and ``buttons`` still work (see `Older properties`_).
 
-- ``view-modes`` (or ``view-modes: yes``): show the ``diff``, ``snap``, and ``hybrid`` buttons, so the reader can switch between them. ``view-modes: no`` leaves them out again. Once the reader picks a view, their choice is remembered in a browser cookie and the buttons start with it, on this page and the next; without one they start in ``snap``. ``view-modes`` only takes ``yes`` or ``no``; the form to start with goes in ``view-modes-selected``. ``show common`` is in the filter menu (``view-filters``).
+View modes
+~~~~~~~~~~
 
-  ::
+- ``view-modes`` (or ``view-modes: yes``): show the ``diff``, ``snap`` and ``hybrid`` buttons, so the reader can switch between them. The views are explained under :ref:`resource rendering <resource-rendering>`. ``view-modes: no`` leaves the buttons out again.
+- ``view-modes-selected``: the view to start with, ``diff``, ``hybrid`` or ``snap``. With ``view-modes`` the reader can still switch; without, the widget shows only that view.
 
-     {{tree:http://hl7.org/fhir/StructureDefinition/Patient, view-modes}}
+::
 
-- ``view-modes-selected``: the form to start with, ``diff``, ``hybrid`` or ``snap``. Unlike a form property, it replaces the view the reader chose before, as ``view-filters-selected`` does for the filters; with ``view-modes`` the reader can still switch. Without ``view-modes`` the widget shows that form, and the reader cannot switch.
+   {{tree:http://hl7.org/fhir/StructureDefinition/Patient, view-modes}}
+   {{tree:http://hl7.org/fhir/StructureDefinition/Patient, view-modes, view-modes-selected: diff}}
+   {{dict:http://hl7.org/fhir/StructureDefinition/Patient, view-modes-selected: diff}}
 
-  ::
+Good to know:
 
-     {{tree:http://hl7.org/fhir/StructureDefinition/Patient, view-modes, view-modes-selected: diff}}
+- The reader's choice is remembered in a browser cookie, and the buttons start with it on this page and the next. ``view-modes-selected`` replaces that choice. Without either, the buttons start in ``snap``.
+- ``view-modes`` only takes ``yes`` or ``no``: the view to start with goes in ``view-modes-selected``. ``show common`` is in the filter menu (``view-filters``).
 
-- ``view-filters`` (or ``view-filters: yes``): add the filters the reader can use, as on the resource pages (see :ref:`resource rendering <resource-rendering>`): the filter menu, and the obligations filter next to it. With ``view-modes`` they come after the view buttons; without, they are on their own and the rendering keeps its form. ``view-filters: no`` leaves them out again, e.g. for one widget on a page that turns them on for all. Instead of ``yes`` you can name the filters to offer, separated by a space:
+Filters
+~~~~~~~
 
-  - ``all``: all of them, as ``yes``.
-  - ``default``: ``show common`` and the trait filters.
-  - ``custom``: the page's custom filters (see `Custom filters`_). On its own, the menu has only these, without ``show common``; on a page without custom filters there is no menu.
-  - ``obligation``: the obligations filter (see `Obligations filter`_).
+- ``view-filters`` (or ``view-filters: yes``): add the filter menu, as on the resource pages (see :ref:`resource rendering <resource-rendering>`), and the obligations filter next to it. With ``view-modes`` they come after the view buttons. ``view-filters: no`` leaves them out again, e.g. for one widget on a page that turns them on for all.
+- ``view-filters-selected``: the filters to start with, separated by a space. With ``view-filters`` the menu shows them checked and the reader can change them; without, the rendering simply shows only the elements that match.
 
-  ``yes``, ``all`` and ``no`` stand alone. The filters to start with go in ``view-filters-selected``.
+::
 
-  ::
+   {{tree:http://hl7.org/fhir/StructureDefinition/Patient, view-modes, view-filters}}
+   {{tree:http://hl7.org/fhir/StructureDefinition/Patient, view-filters, view-filters-selected: mandatory}}
+   {{dict:http://hl7.org/fhir/StructureDefinition/Patient, view-filters-selected: mustsupport binding}}
 
-     {{tree:http://hl7.org/fhir/StructureDefinition/Patient, view-modes, view-filters}}
-     {{dict:http://hl7.org/fhir/StructureDefinition/Patient, diff, view-filters}}
-     {{tree:http://hl7.org/fhir/StructureDefinition/Patient, view-filters: default obligation}}
+**How filters combine.** The filters in the menu combine with OR: the rendering shows every element that matches at least one of them. With ``mustsupport`` and ``binding`` you see the elements that are must support, have a binding, or both. The obligations filter is the exception: an element has to match it as well, so it narrows what the menu shows (see `Obligations filter`_).
 
-- ``view-filters-selected``: start with these filters selected, separated by a space (a comma separates the widget's properties). With ``view-filters`` the menu shows them checked, and the reader can change them; without, the rendering simply shows only the elements that match. They replace the filters the reader chose before. The filters are ``mandatory``, ``binding``, ``invariant``, ``mustsupport``, ``modifier`` and ``mapping``, the custom filters of the page (see `Custom filters`_), and ``obligation`` (see `Obligations filter`_ for the actors and codes to start with). An unknown name shows an error with the names you can use. ``view-filters-selected: none`` starts with every filter off instead of the reader's last choice; ``view-filters-selected: last`` starts with the reader's last choice, as without the property.
+**Which filters the menu offers.** Instead of ``yes``, give ``view-filters`` the filters to offer, separated by a space:
 
-  ::
+- ``all``: all of them, as ``yes``.
+- ``default``: ``show common`` and the trait filters.
+- ``custom``: the page's custom filters (see `Custom filters`_). On its own, the menu has only these, without ``show common``; on a page without custom filters there is no menu.
+- ``obligation``: the obligations filter (see `Obligations filter`_).
 
-     {{dict:http://hl7.org/fhir/StructureDefinition/Patient, view-filters-selected: mustsupport binding}}
-     {{tree:http://hl7.org/fhir/StructureDefinition/Patient, view-modes, view-filters, view-filters-selected: mandatory}}
+``yes``, ``all`` and ``no`` stand alone.
 
-  A filter to start with that the menu does not offer, e.g. ``mustsupport`` with ``view-filters: custom``, stays on and the reader cannot turn it off. The filters the reader checks in the menu then show the elements that match it or one of them.
+::
 
-With ``view-modes`` or ``view-modes-selected`` on the widget, its page or the guide, the older ``buttons`` and the form properties (``diff``, ``hybrid``, ``snap``) are ignored. Without them these work as before: ``buttons`` shows the form buttons, with a ``show common`` button when the widget has no ``view-filters`` or ``view-filters-selected``, and a form property sets the view the buttons start with until the reader picks one; once picked, the reader's choice wins over the form property.
+   {{tree:http://hl7.org/fhir/StructureDefinition/Patient, view-filters: default obligation}}
 
-Without a form property or ``view-modes-selected``, the ``tree`` shows the ``snap`` form, and with ``view-modes``, the filters or filters to start with the ``dict`` and ``table`` start in ``snap`` as well. A ``dict`` or ``table`` with none of these shows every element, as it did before these properties existed. A property in the page header, or in the guide's ``variables.yaml``, applies to every widget on the page; one on the widget itself overrides it.
+**Filter names.** ``view-filters-selected`` takes ``mandatory``, ``binding``, ``invariant``, ``mustsupport``, ``modifier`` and ``mapping``, the custom filters of the page (see `Custom filters`_), and ``obligation`` (see `Obligations filter`_ for the actors and codes to start with). An unknown name shows an error with the names you can use. Two more values:
 
-The filters to start with are taken as a whole: from the widget when it has ``view-filters-selected`` or one of its ``view-filters-selected.obligation`` properties, else from its page, else from the guide. They are not combined, so a widget with ``view-filters-selected: mustsupport`` does not start with the actors its page picks; give them on the widget as well.
+- ``none``: start with every filter off, instead of the reader's last choice.
+- ``last``: start with the reader's last choice, as without the property.
 
-A property with a colon needs a value, on a widget and in the page header: ``view-filters:`` without a value (in the header also ``view-filters: {}``) shows an error. Only on a widget can a property stand alone, without a colon: ``view-modes`` and ``view-filters`` alone are the same as ``yes``. ``true`` and ``false`` work as ``yes`` and ``no``. Several values are separated by spaces, also in the header; a YAML list shows an error, except for the values of the obligations filter's fields, which can contain a space (see `Obligations filter`_).
+Good to know:
+
+- ``view-filters-selected`` replaces the filters the reader chose before.
+- A filter to start with that the menu does not offer, e.g. ``mustsupport`` with ``view-filters: custom``, stays on and the reader cannot turn it off. The filters the reader checks in the menu then add the elements that match them, again with OR.
+- Without ``view-modes``, the filters are on their own and the rendering keeps its view.
+
+Expand and language
+~~~~~~~~~~~~~~~~~~~
 
 - ``expand``: fully expand the tree, or give a number for the level of expansion.
-
-  ::
-
-     {{tree:http://hl7.org/fhir/StructureDefinition/Patient, expand}}
-     {{tree:http://hl7.org/fhir/StructureDefinition/Patient, expand: 2}}
-
 - ``lang``: switch the rendering to the given language, if available.
 
-  ::
+::
 
-     {{tree:http://hl7.be/fhir/be/StructureDefinition/Patient, lang: fr-BE}}
+   {{tree:http://hl7.org/fhir/StructureDefinition/Patient, expand}}
+   {{tree:http://hl7.org/fhir/StructureDefinition/Patient, expand: 2}}
+   {{tree:http://hl7.be/fhir/be/StructureDefinition/Patient, lang: fr-BE}}
+
+For a page or the whole guide
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A property in the page header applies to every widget on the page, and one in the guide's ``variables.yaml`` to every widget in the guide. A property on the widget itself overrides them.
+
+::
+
+   ---
+   view-modes: yes
+   view-filters: yes
+   view-filters-selected: mustsupport
+   ---
+
+The filters to start with are the exception: they are taken as a whole, from the widget when it has ``view-filters-selected`` or one of its ``view-filters-selected.obligation`` properties, else from its page, else from the guide. They are not combined, so a widget with ``view-filters-selected: mustsupport`` does not start with the actors its page picks; give them on the widget as well.
+
+Property values
+~~~~~~~~~~~~~~~
+
+- On a widget, ``view-modes`` and ``view-filters`` can stand alone, without a colon: they are the same as ``yes``. In the page header every property needs a colon and a value.
+- A property with a colon needs a value: ``view-filters:`` without a value (in the header also ``view-filters: {}``) shows an error.
+- ``true`` and ``false`` work as ``yes`` and ``no``.
+- Several values are separated by spaces, also in the header. A YAML list shows an error, except for the values of the obligations filter's fields, which can contain a space (see `Obligations filter`_).
+
+Older properties
+~~~~~~~~~~~~~~~~
+
+Widgets written before ``view-modes`` keep working:
+
+- ``diff``, ``snap`` (or ``snapshot``) and ``hybrid`` set the view.
+- ``buttons`` shows the view buttons, with a ``show common`` button when the widget has no ``view-filters`` or ``view-filters-selected``.
+
+A view property sets the view the buttons start with, until the reader picks one; after that, the reader's choice wins. With ``view-modes`` or ``view-modes-selected`` on the widget, its page or the guide, these older properties are ignored.
+
+Without a view property or ``view-modes-selected``, the ``tree`` shows the ``snap`` view. The ``dict`` and ``table`` start in ``snap`` as well once they have ``view-modes``, ``view-filters`` or ``view-filters-selected``; with none of these, they show every element, as they did before these properties existed.
 
 Obligations filter
 ------------------
@@ -232,7 +297,7 @@ The ``form`` widget takes three properties:
    form-details: yes
    ---
 
-The values follow the rules of ``view-modes`` and ``view-filters`` (see `Tree and render properties`_): only on a widget can ``buttons`` and ``form-details`` stand alone, a property with a colon needs a value, a keyword (``cool``, ``formal``, ``none``, ``yes``, ``no``) is never quoted, and in the header ``true`` and ``false`` work as ``yes`` and ``no``. A wrong value shows an error in the widget, as does a ``form`` widget for a resource that is not a Questionnaire or QuestionnaireResponse, or for a DSTU2 one.
+The values follow the rules of ``view-modes`` and ``view-filters`` (see `Property values`_): only on a widget can ``buttons`` and ``form-details`` stand alone, a property with a colon needs a value, a keyword (``cool``, ``formal``, ``none``, ``yes``, ``no``) is never quoted, and in the header ``true`` and ``false`` work as ``yes`` and ``no``. A wrong value shows an error in the widget, as does a ``form`` widget for a resource that is not a Questionnaire or QuestionnaireResponse, or for a DSTU2 one.
 
 **A style of your own.** ``form-style: house-style`` gives the form the classes ``questionnaire-form style-house-style``: style it in your guide's stylesheet under ``.questionnaire-form.style-house-style``. Until you do, the form looks as with ``none``. The details and the button are hidden with the ``hidden`` attribute, so keep that working in your stylesheet:
 
