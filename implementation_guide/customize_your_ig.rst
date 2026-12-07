@@ -90,7 +90,7 @@ Just provide a list as the second attribute, for example:
 CSS-editor
 ^^^^^^^^^^
 
-For our Enterprise Licenses the feature "Custom Layout" is available. Here you can create your own custom master template (HTML) and choose your own layout (CSS). When you click on the dorpdown icon in the IG-editor, the CSS-editor will be opened. 
+From the Team plan and up, the feature "Custom Layout" is available. Here you can create your own custom master template (HTML) and choose your own layout (CSS). When you click on the dorpdown icon in the IG-editor, the CSS-editor will be opened. 
 
 .. image:: ../images/IGEditorSettings.png   
    :scale: 75%
