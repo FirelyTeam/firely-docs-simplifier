@@ -193,8 +193,6 @@ Check your ``master.html`` for these:
      - Mermaid: ``<script src="{{content}}/styles/dependencies/mermaid@11.15.0/mermaid.min.js"></script>`` in the ``<head>``, and ``"styles/dependencies/mermaid@11.15.0"`` in ``Include``. See :ref:`mermaid_custom_style`.
    * - 2026.7
      - ``{{ dynamic:versions-banner }}`` above ``{{ page }}``, to show the versions banner.
-   * - 2026.7
-     - No links to ``main.min.js`` and no ``{{dynamic-content-api}}`` placeholder: they are gone. Templates copied in early 2024 can still have them.
 
 jQuery and Bootstrap
 --------------------
