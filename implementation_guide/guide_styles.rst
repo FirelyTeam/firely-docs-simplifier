@@ -167,9 +167,9 @@ The master template holds everything around the content of a page. Simplifier fi
    <head>
        <link rel="shortcut icon" href="{{content}}/{{style-folder}}/images/favicon.ico" />
        <!-- The libraries of the style -->
-       <link href="{{content}}/styles/dependencies/bootstrap@3.4.1/bootstrap-fhir.css" rel="stylesheet" />
-       <script src="{{content}}/styles/dependencies/jquery@3.7.0/jquery.min.js"></script>
-       <script src="{{content}}/styles/dependencies/bootstrap@3.4.1/bootstrap.min.js"></script>
+       <link href="{{content}}/styles/dependencies/bootstrap@3.3.6/bootstrap.css" rel="stylesheet" />
+       <script src="{{content}}/styles/dependencies/jquery@2.1.1/jquery.min.js"></script>
+       <script src="{{content}}/styles/dependencies/bootstrap@3.3.6/bootstrap.min.js"></script>
        <script src="{{content}}/styles/dependencies/mermaid@11.15.0/mermaid.min.js"></script>
        <!-- What Simplifier needs to render FHIR content -->
        {{ simplifier-rendering-dependencies }}
