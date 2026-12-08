@@ -23,69 +23,33 @@ Simplifier copies the files to ``<guide folder>/styles/<style name>/`` in your p
 Updating an existing custom style
 ---------------------------------
 
-A custom style is a copy, so it doesn't get the changes Simplifier makes to the built-in styles. After a release, check the release notes for changes to the master templates, and compare your files with the style you started from. The built-in styles are the reference: customize the same style again in a test guide to see the current files.
+A custom style is a copy, so it doesn't get the changes Simplifier makes to the built-in styles. After a release, check the release notes for changes to the master templates, and compare your files with the style you started from.
 
-.. important::
+.. note::
 
-   A change to ``master.html`` usually needs a change to ``settings.style`` as well. The live guide reads Simplifier's files straight from Simplifier, so it works without the change. A published version only has a copy of the folders in ``Include``, so a link to a folder that is not in it breaks there. Check a published version after changing your style.
+   Change ``master.html`` and ``settings.style`` together. The live guide works without the change to ``settings.style``, but a published version only has the folders listed in it. Check a published version after changing your style.
 
 Check your style for these:
 
 .. list-table::
    :header-rows: 1
-   :widths: 12 48 40
+   :widths: 12 88
 
    * - Since
-     - ``master.html``
-     - ``settings.style``
+     - What to check
    * - 2026.2
-     - Links to ``styles/dependencies/...`` instead of ``styles/common/...``. See `From styles/common to styles/dependencies`_.
-     - The ``styles/dependencies/...`` folders you link instead of ``styles/common``.
+     - No links to ``styles/common``. See `From styles/common to styles/dependencies`_.
    * - 2026.6
-     - ``{{ simplifier-rendering-dependencies }}`` in the ``<head>``, after jQuery, instead of direct links to Simplifier's ``main.min.css``, ``rendering.min.css``, ``stu3TreeTable.min.js`` and ``baseTreetable.min.js``. Direct links keep working, but files Simplifier adds later, such as the questionnaire forms and the versions banner of 2026.7, only come with the placeholder.
-     - ``styles/dependencies/common`` and ``styles/dependencies/rendering``.
-   * - 2026.6
-     - Mermaid: ``<script src="{{content}}/styles/dependencies/mermaid@11.15.0/mermaid.min.js"></script>`` in the ``<head>``. See :ref:`mermaid_custom_style`.
-     - ``styles/dependencies/mermaid@11.15.0``.
+     - Simplifier's rendering files loaded with ``{{ simplifier-rendering-dependencies }}``, and Mermaid. See `Simplifier's files`_.
    * - 2026.7
-     - ``{{ dynamic:versions-banner }}`` above ``{{ page }}``, to show the versions banner.
-     - Nothing to add.
+     - The versions banner. See `Simplifier's files`_.
 
 From styles/common to styles/dependencies
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Until release 2026.2, the built-in styles loaded their files from ``styles/common`` (and the HL7 style from ``styles/dependencies/hl7``). Since then, each library has its own folder with its version in the name, such as ``styles/dependencies/jquery@2.1.1``, so that styles can use different versions side by side.
+Until release 2026.2, the built-in styles loaded their files from ``styles/common``. Since then, each library has a folder of its own under ``styles/dependencies``, with its version in the name. ``styles/common`` still exists for older custom styles, but it doesn't get Simplifier's new files, such as the questionnaire forms and the versions banner.
 
-``styles/common`` is kept for custom styles copied before 2026.2, but it is no longer complete: it doesn't have the files Simplifier added since, such as the questionnaire forms and the versions banner. To move your style over, change the links in ``master.html``, and the folders in ``Include`` to match:
-
-.. list-table::
-   :header-rows: 1
-   :widths: 45 55
-
-   * - Old link
-     - New link, and the folder for ``Include``
-   * - ``styles/common/main.min.css``, ``styles/common/rendering/...``
-     - ``{{ simplifier-rendering-dependencies }}``; ``styles/dependencies/common`` and ``styles/dependencies/rendering``
-   * - ``styles/common/favicon.ico``
-     - ``styles/dependencies/common/favicon.ico``
-   * - ``styles/common/jquery/...``
-     - ``styles/dependencies/jquery@2.1.1/...``
-   * - ``styles/common/bootstrap/...``
-     - ``styles/dependencies/bootstrap@3.3.6/...``
-   * - ``styles/dependencies/hl7/jquery/jquery.min.js``
-     - ``styles/dependencies/jquery@3.7.0/jquery.min.js``
-   * - ``styles/dependencies/hl7/jquery/jquery-ui.css``
-     - ``styles/dependencies/jqueryui@1.11.1/jquery-ui.css``
-   * - ``styles/dependencies/hl7/bootstrap/...``
-     - ``styles/dependencies/bootstrap@3.4.1/...``
-   * - ``styles/dependencies/hl7/anchorjs/...``, ``.../clipboard/...``, ``.../prism/...``
-     - ``styles/dependencies/anchorjs@4.1.0/...``, ``clipboard@2.0.0/...``, ``prism@1.21.0/...``
-   * - ``styles/dependencies/hl7/custom.js``
-     - ``styles/dependencies/hl7-custom/custom.js``
-   * - ``styles/dependencies/hl7/respond/...``, ``.../html5shiv/...``
-     - Remove: these were only for old versions of Internet Explorer.
-
-The files in the new folders are the same as in the old ones, so your guide looks the same. For a style copied from Two Level Menu, ``Include`` changes like this:
+To move over, replace every link to ``styles/common`` in ``master.html`` with the lines from `What you can load`_: the jQuery in ``styles/common`` is 2.1.1, and the Bootstrap 3.3.6. Then replace ``styles/common`` in ``settings.style`` with the matching folders. For a style copied from Two Level Menu:
 
 .. code-block:: text
 
@@ -101,6 +65,75 @@ The files in the new folders are the same as in the old ones, so your guide look
      "styles/dependencies/jquery@2.1.1",
      "styles/dependencies/bootstrap@3.3.6"
    ]
+
+What you can load
+-----------------
+
+These are the files Simplifier provides for guide styles. For each, the ``master.html`` column has what to write in your master template, and the ``settings.style`` column what to add to ``Include``.
+
+Simplifier's files
+~~~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 45 35
+
+   * - What
+     - ``master.html``
+     - ``settings.style``
+   * - Rendering of FHIR content: trees, filters, tables, questionnaire forms
+     - ``{{ simplifier-rendering-dependencies }}`` in the ``<head>``, after jQuery
+     - ``"styles/dependencies/common"``, ``"styles/dependencies/rendering"``
+   * - Versions banner
+     - ``{{ dynamic:versions-banner }}`` above ``{{ page }}``; it needs the line above as well
+     - Nothing more
+   * - Mermaid diagrams
+     - ``<script src="{{content}}/styles/dependencies/mermaid@11.15.0/mermaid.min.js"></script>``
+     - ``"styles/dependencies/mermaid@11.15.0"``
+
+Libraries
+~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 45 35
+
+   * - Library
+     - ``master.html``
+     - ``settings.style``
+   * - jQuery 2.1.1
+     - ``<script src="{{content}}/styles/dependencies/jquery@2.1.1/jquery.min.js"></script>``
+     - ``"styles/dependencies/jquery@2.1.1"``
+   * - jQuery 3.7.0
+     - ``<script src="{{content}}/styles/dependencies/jquery@3.7.0/jquery.min.js"></script>``
+     - ``"styles/dependencies/jquery@3.7.0"``
+   * - Bootstrap 3.3.6
+     - ``<link href="{{content}}/styles/dependencies/bootstrap@3.3.6/bootstrap.min.css" rel="stylesheet" />``
+
+       ``<script src="{{content}}/styles/dependencies/bootstrap@3.3.6/bootstrap.min.js"></script>``
+     - ``"styles/dependencies/bootstrap@3.3.6"``
+   * - Bootstrap 3.4.1, with the FHIR look
+     - ``<link href="{{content}}/styles/dependencies/bootstrap@3.4.1/bootstrap-fhir.css" rel="stylesheet" />``
+
+       ``<script src="{{content}}/styles/dependencies/bootstrap@3.4.1/bootstrap.min.js"></script>``
+     - ``"styles/dependencies/bootstrap@3.4.1"``
+   * - jQuery UI 1.11.1 (stylesheet only)
+     - ``<link href="{{content}}/styles/dependencies/jqueryui@1.11.1/jquery-ui.css" rel="stylesheet" />``
+     - ``"styles/dependencies/jqueryui@1.11.1"``
+   * - Prism 1.21.0, for code highlighting
+     - ``<link href="{{content}}/styles/dependencies/prism@1.21.0/prism.css" rel="stylesheet" />``
+
+       ``<script src="{{content}}/styles/dependencies/prism@1.21.0/prism.min.js"></script>``
+     - ``"styles/dependencies/prism@1.21.0"``
+   * - AnchorJS 4.1.0, for links to headings
+     - ``<script src="{{content}}/styles/dependencies/anchorjs@4.1.0/anchor.min.js"></script>``
+     - ``"styles/dependencies/anchorjs@4.1.0"``
+   * - clipboard.js 2.0.0, for copy buttons
+     - ``<script src="{{content}}/styles/dependencies/clipboard@2.0.0/clipboard.min.js"></script>``
+     - ``"styles/dependencies/clipboard@2.0.0"``
+   * - The scripts of the HL7 layout
+     - ``<script src="{{content}}/styles/dependencies/hl7-custom/custom.js"></script>``
+     - ``"styles/dependencies/hl7-custom"``
 
 The files of a style
 --------------------
@@ -184,57 +217,9 @@ settings.style
 - ``Name``: the title in the list of styles. When you customize a style, Simplifier sets it to the title you give.
 - ``Description``: the text shown with the style.
 - ``CanCopy``: whether the style can be customized.
-- ``Include``: the folders a published or exported guide gets a copy of. List every ``styles/dependencies/...`` folder that ``master.html`` links to. A library you link but don't include works in the live guide, but not in a published version.
+- ``Include``: the folders a published or exported guide gets a copy of. List every ``styles/dependencies/...`` folder that ``master.html`` links to. A library you link but don't include works in the live guide, but not in a published version. `What you can load`_ lists the folder for each file.
 
 Your style's own folder is always included, but only its images and its ``.css``, ``.html`` and ``.style`` files.
-
-The folders you can link to and include are the ones Simplifier provides under ``styles/dependencies``:
-
-.. list-table::
-   :header-rows: 1
-   :widths: 30 45 25
-
-   * - Folder
-     - Files
-     - Used by
-   * - ``common``
-     - ``main.min.css``, ``dynamicBanner.min.js``, ``favicon.ico``
-     - all styles
-   * - ``rendering``
-     - ``rendering.min.css``, ``baseTreetable.min.js``, ``stu3TreeTable.min.js``, ``questionnaire.min.js``
-     - all styles
-   * - ``mermaid@11.15.0``
-     - ``mermaid.min.js``
-     - all styles
-   * - ``jquery@2.1.1``
-     - ``jquery.min.js``, ``jquery.js``
-     - Two Level Menu, TreeTable, Ballotable
-   * - ``jquery@3.7.0``
-     - ``jquery.min.js``
-     - FHIR Guide Base Template, HL7
-   * - ``bootstrap@3.3.6``
-     - ``bootstrap.min.css``, ``bootstrap.min.js`` (and unminified)
-     - Two Level Menu, TreeTable, Ballotable
-   * - ``bootstrap@3.4.1``
-     - ``bootstrap-fhir.css``, ``bootstrap.min.js``
-     - FHIR Guide Base Template, HL7
-   * - ``jqueryui@1.11.1``
-     - ``jquery-ui.css`` (only the stylesheet)
-     - FHIR Guide Base Template, HL7
-   * - ``prism@1.21.0``
-     - ``prism.css``, ``prism.min.js``, for code highlighting
-     - FHIR Guide Base Template, HL7
-   * - ``anchorjs@4.1.0``
-     - ``anchor.min.js``, for links to headings
-     - FHIR Guide Base Template, HL7
-   * - ``clipboard@2.0.0``
-     - ``clipboard.min.js``, for copy buttons
-     - FHIR Guide Base Template, HL7
-   * - ``hl7-custom``
-     - ``custom.js``, the scripts of the HL7 layout
-     - FHIR Guide Base Template, HL7
-
-``common`` and ``rendering`` are loaded by ``{{ simplifier-rendering-dependencies }}``; include them, but don't link their files yourself.
 
 If ``settings.style`` is not valid JSON, the style is left out of the list of styles. Check the commas and quotes after editing it.
 
