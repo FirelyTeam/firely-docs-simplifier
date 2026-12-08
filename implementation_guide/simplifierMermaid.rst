@@ -12,7 +12,7 @@ Before you start: custom styles
 
 The default guide styles load Mermaid since release 2026.6, so with one of them you can skip this section.
 
-If your guide uses a :doc:`custom style <guide_styles>` that you copied before 2026.6, it does not load Mermaid yet, and your diagrams show as text. Update two files of your style:
+If your guide uses a :ref:`custom style <guide_styles>` that you copied before 2026.6, it does not load Mermaid yet, and your diagrams show as text. Update two files of your style:
 
 1. In ``master.html``, add this line to the ``<head>``, next to the other scripts:
 

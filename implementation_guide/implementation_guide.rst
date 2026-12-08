@@ -24,7 +24,6 @@ The pages below will elaborate further on getting started and how you can use th
   rendering_fhir
   page_setup
   customize_your_ig
-  guide_styles
   simplifierPlantUML
   simplifierMermaid
   ig_management
