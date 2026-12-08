@@ -28,7 +28,7 @@ The list filters as you keep typing. Cycle through the resource modes by pressin
 Widgets
 -------
 
-The following widgets embed Simplifier content. Most take a canonical URL (or a resource id for examples):
+The following widgets embed Simplifier content. Most take a canonical URL (or a resource id for examples). On a page that names its resource in the header, leave it out: ``{{tree}}`` then renders the page's resource (see :ref:`ig_page_resource`).
 
 - ``{{tree:canonicalUrl}}`` renders a StructureDefinition as a tree, as seen on the resource overview tab.
 - ``{{table:canonicalUrl}}`` renders the resource table.

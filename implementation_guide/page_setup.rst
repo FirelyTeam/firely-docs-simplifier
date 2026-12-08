@@ -19,7 +19,7 @@ The YAML header of a page (the part between the ``---`` lines) sets properties t
    ---
 
 - **topic**: a stable name you can link to from other pages (see `Linking to pages`_). Linking by topic keeps working even when the guide is published, exported, or copied.
-- **subject** (or ``name`` / ``canonical``): sets the page's resource scope. When set, the ``tree``, ``xml``, ``json`` (and other) widgets on the page no longer need a canonical parameter, which makes pages much easier to write and maintain. This is especially useful with templating.
+- **canonical**, **subject** or **name**: the resource the page is about, so the widgets on the page need no parameter (see `The page's resource`_).
 - **expand**: ``1``, ``2``, ... expands resource trees to that depth; ``yes`` expands fully. Works for StructureDefinitions and example instances.
 - **lang**: sets the page language; all language-aware renderers pick it up automatically.
 
@@ -57,6 +57,46 @@ The properties of the ``form`` widget, which renders a Questionnaire as a form, 
 .. note::
 
    A header that is not valid YAML, e.g. with a line ``hybrid`` without a value, is ignored as a whole: none of its properties apply, and the page gives no error.
+
+.. _ig_page_resource:
+
+The page's resource
+~~~~~~~~~~~~~~~~~~~
+
+A page about one profile or one example can name that resource in its header. The widgets on the page then need no parameter: ``{{tree}}``, ``{{json}}`` and the other widgets render the page's resource.
+
+For a profile, give its canonical URL:
+
+::
+
+   ---
+   topic: structuredefinition-ht-blood-pressure
+   canonical: https://fake-acme.org/fhir/StructureDefinition/ht-blood-pressure
+   expand: 2
+   view-modes: yes
+   ---
+
+   {{tree}}
+   {{dict}}
+
+For an example, give its resource type and id:
+
+::
+
+   ---
+   topic: example-ht-blood-pressure-williams-clinic
+   subject: Observation/ht-blood-pressure-williams-clinic
+   expand: yes
+   ---
+
+   {{tree}}
+   {{json}}
+
+- ``canonical``: the canonical URL of a profile, extension, value set or other conformance resource.
+- ``subject``: a resource type and id, such as ``Observation/my-example``. A URL works as well, as a canonical URL.
+- ``name``: the name of a resource.
+
+The resource has to be in the guide's scope. A widget with a parameter of its own, such as ``{{tree:http://hl7.org/fhir/StructureDefinition/Patient}}``, still renders that resource. Naming the resource in the header is what makes templates work: one template, with widgets without a parameter, applied on every page that names its resource (see `Templating`_).
 
 Variables
 ---------
@@ -185,10 +225,6 @@ The ``canonical`` from the call sets the scope for the included page, so ``{{tre
 Templating
 ----------
 
-.. note::
-
-   Templating is a beta feature. Be careful using it in production. It also works for FQL tables, except for FQL tables placed inside custom tables or tabs.
-
 With the ``{{page:}}`` placeholder you can render a hidden page as a template, so all your resource pages share one consistent layout.
 
 1. **Create a hidden template page** (not available in legacy guides) and give it a topic. Use widgets without a scope, for example a tabbed tree/XML/JSON view. The preview on the template page itself shows errors because it has no scope; that is expected and does not affect pages that apply the template.
@@ -199,7 +235,7 @@ With the ``{{page:}}`` placeholder you can render a hidden page as a template, s
       topic: yourTemplatingPage
       ---
 
-2. **Set the scope on each resource page** via its YAML header (``subject``, ``canonical``, or ``name``).
+2. **Set the scope on each resource page** via its YAML header (``subject``, ``canonical``, or ``name``; see `The page's resource`_).
 
 3. **Apply the template** on a resource page with the ``{{page:}}`` placeholder, referencing the template's topic (or its location):
 
