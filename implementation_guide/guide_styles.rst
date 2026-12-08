@@ -9,7 +9,7 @@ Custom guide styles
 
 A guide's style decides how its pages look: the layout around the content, the navigation, the fonts and colors. Simplifier comes with built-in styles, such as Two Level Menu, TreeTable and FHIR Guide Base Template. A custom style is your own copy of one of them, stored in your project, which you can change as you like.
 
-This page explains the files of a style, how they work together, and what to update in a custom style when Simplifier changes.
+This page explains how to create a custom style, what to update in an existing one when Simplifier changes, and how the files of a style work together. Already have a custom style? Start with `Updating an existing custom style`_.
 
 Creating a custom style
 -----------------------
@@ -18,7 +18,89 @@ Creating a custom style
 2. Click **Customize** and give your style a title.
 3. Pick the files to copy. Files that already exist in your project are not selected.
 
-Simplifier copies the files to ``<guide folder>/styles/<style name>/`` in your project, where the style name is the title without spaces, and switches the guide to the new style. From then on, your guide uses your copy: Simplifier's updates to the built-in style don't reach it. See `Keeping a custom style up to date`_ for what to check after a release.
+Simplifier copies the files to ``<guide folder>/styles/<style name>/`` in your project, where the style name is the title without spaces, and switches the guide to the new style. From then on, your guide uses your copy: Simplifier's updates to the built-in style don't reach it. See `Updating an existing custom style`_ for what to check after a release.
+
+Updating an existing custom style
+---------------------------------
+
+A custom style is a copy, so it doesn't get the changes Simplifier makes to the built-in styles. After a release, check the release notes for changes to the master templates, and compare your files with the style you started from. The built-in styles are the reference: customize the same style again in a test guide to see the current files.
+
+.. important::
+
+   A change to ``master.html`` usually needs a change to ``settings.style`` as well. The live guide reads Simplifier's files straight from Simplifier, so it works without the change. A published version only has a copy of the folders in ``Include``, so a link to a folder that is not in it breaks there. Check a published version after changing your style.
+
+Check your style for these:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 12 48 40
+
+   * - Since
+     - ``master.html``
+     - ``settings.style``
+   * - 2026.2
+     - Links to ``styles/dependencies/...`` instead of ``styles/common/...``. See `From styles/common to styles/dependencies`_.
+     - The ``styles/dependencies/...`` folders you link instead of ``styles/common``.
+   * - 2026.6
+     - ``{{ simplifier-rendering-dependencies }}`` in the ``<head>``, after jQuery, instead of direct links to Simplifier's ``main.min.css``, ``rendering.min.css``, ``stu3TreeTable.min.js`` and ``baseTreetable.min.js``. Direct links keep working, but files Simplifier adds later, such as the questionnaire forms and the versions banner of 2026.7, only come with the placeholder.
+     - ``styles/dependencies/common`` and ``styles/dependencies/rendering``.
+   * - 2026.6
+     - Mermaid: ``<script src="{{content}}/styles/dependencies/mermaid@11.15.0/mermaid.min.js"></script>`` in the ``<head>``. See :ref:`mermaid_custom_style`.
+     - ``styles/dependencies/mermaid@11.15.0``.
+   * - 2026.7
+     - ``{{ dynamic:versions-banner }}`` above ``{{ page }}``, to show the versions banner.
+     - Nothing to add.
+
+From styles/common to styles/dependencies
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Until release 2026.2, the built-in styles loaded their files from ``styles/common`` (and the HL7 style from ``styles/dependencies/hl7``). Since then, each library has its own folder with its version in the name, such as ``styles/dependencies/jquery@2.1.1``, so that styles can use different versions side by side.
+
+``styles/common`` is kept for custom styles copied before 2026.2, but it is no longer complete: it doesn't have the files Simplifier added since, such as the questionnaire forms and the versions banner. To move your style over, change the links in ``master.html``, and the folders in ``Include`` to match:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 45 55
+
+   * - Old link
+     - New link, and the folder for ``Include``
+   * - ``styles/common/main.min.css``, ``styles/common/rendering/...``
+     - ``{{ simplifier-rendering-dependencies }}``; ``styles/dependencies/common`` and ``styles/dependencies/rendering``
+   * - ``styles/common/favicon.ico``
+     - ``styles/dependencies/common/favicon.ico``
+   * - ``styles/common/jquery/...``
+     - ``styles/dependencies/jquery@2.1.1/...``
+   * - ``styles/common/bootstrap/...``
+     - ``styles/dependencies/bootstrap@3.3.6/...``
+   * - ``styles/dependencies/hl7/jquery/jquery.min.js``
+     - ``styles/dependencies/jquery@3.7.0/jquery.min.js``
+   * - ``styles/dependencies/hl7/jquery/jquery-ui.css``
+     - ``styles/dependencies/jqueryui@1.11.1/jquery-ui.css``
+   * - ``styles/dependencies/hl7/bootstrap/...``
+     - ``styles/dependencies/bootstrap@3.4.1/...``
+   * - ``styles/dependencies/hl7/anchorjs/...``, ``.../clipboard/...``, ``.../prism/...``
+     - ``styles/dependencies/anchorjs@4.1.0/...``, ``clipboard@2.0.0/...``, ``prism@1.21.0/...``
+   * - ``styles/dependencies/hl7/custom.js``
+     - ``styles/dependencies/hl7-custom/custom.js``
+   * - ``styles/dependencies/hl7/respond/...``, ``.../html5shiv/...``
+     - Remove: these were only for old versions of Internet Explorer.
+
+The files in the new folders are the same as in the old ones, so your guide looks the same. For a style copied from Two Level Menu, ``Include`` changes like this:
+
+.. code-block:: text
+
+   Before:
+   "Include": [ "styles/common", "styles/twolevelmenu" ]
+
+   After:
+   "Include": [
+     "styles/twolevelmenu",
+     "styles/dependencies/common",
+     "styles/dependencies/rendering",
+     "styles/dependencies/mermaid@11.15.0",
+     "styles/dependencies/jquery@2.1.1",
+     "styles/dependencies/bootstrap@3.3.6"
+   ]
 
 The files of a style
 --------------------
@@ -173,26 +255,6 @@ Browsers keep the guide's files for up to a week. So that a change reaches reade
 - The libraries in ``styles/dependencies``, such as jQuery and Bootstrap, have the version in their folder name, so they don't change.
 
 A published version of a guide keeps a copy of its style and of the folders in ``Include``, as they were when you published it. Changes to your style, and Simplifier's updates, reach a published guide when you publish a new version.
-
-Keeping a custom style up to date
----------------------------------
-
-A custom style is a copy, so it doesn't get the changes Simplifier makes to the built-in styles. After a release, check the release notes for changes to the master templates, and compare your ``master.html`` with the style you started from. The built-in styles are the reference: customize the same style again in a test guide to see the current files.
-
-Check your ``master.html`` for these:
-
-.. list-table::
-   :header-rows: 1
-   :widths: 20 80
-
-   * - Since
-     - What to check
-   * - 2026.6
-     - ``{{ simplifier-rendering-dependencies }}`` in the ``<head>``, instead of direct links to Simplifier's ``main.min.css``, ``rendering.min.css``, ``stu3TreeTable.min.js`` and ``baseTreetable.min.js``. Direct links keep working, but files Simplifier adds later, such as the questionnaire forms and the versions banner of 2026.7, only come with the placeholder.
-   * - 2026.6
-     - Mermaid: ``<script src="{{content}}/styles/dependencies/mermaid@11.15.0/mermaid.min.js"></script>`` in the ``<head>``, and ``"styles/dependencies/mermaid@11.15.0"`` in ``Include``. See :ref:`mermaid_custom_style`.
-   * - 2026.7
-     - ``{{ dynamic:versions-banner }}`` above ``{{ page }}``, to show the versions banner.
 
 jQuery and Bootstrap
 --------------------
