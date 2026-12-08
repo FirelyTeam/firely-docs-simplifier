@@ -40,9 +40,9 @@ Check your style for these:
    * - 2026.2
      - No links to ``styles/common``. See `From styles/common to styles/dependencies`_.
    * - 2026.6
-     - Simplifier's rendering files loaded with ``{{ simplifier-rendering-dependencies }}``, and Mermaid. See `Simplifier's files`_.
+     - Simplifier's rendering files loaded with ``{{ simplifier-rendering-dependencies }}``, and Mermaid. See `What you can load`_.
    * - 2026.7
-     - The versions banner. See `Simplifier's files`_.
+     - The ``{{ dynamic:versions-banner }}`` placeholder, for the versions banner. See :ref:`stylesheet_placeholders`.
 
 From styles/common to styles/dependencies
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -81,15 +81,9 @@ Simplifier's files
    * - What
      - ``master.html``
      - ``settings.style``
-   * - Rendering of FHIR content: trees, filters, tables, questionnaire forms
+   * - Rendering of FHIR content: trees, filters, tables, questionnaire forms, and the script of the versions banner
      - ``{{ simplifier-rendering-dependencies }}`` in the ``<head>``, after jQuery
      - ``"styles/dependencies/common"``, ``"styles/dependencies/rendering"``
-   * - Versions banner
-     - ``{{ dynamic:versions-banner }}`` above ``{{ page }}``; it needs the line above as well
-     - Nothing more
-   * - Mermaid diagrams
-     - ``<script src="{{content}}/styles/dependencies/mermaid@11.15.0/mermaid.min.js"></script>``
-     - ``"styles/dependencies/mermaid@11.15.0"``
 
 Libraries
 ~~~~~~~~~
@@ -134,6 +128,9 @@ Libraries
    * - The scripts of the HL7 layout
      - ``<script src="{{content}}/styles/dependencies/hl7-custom/custom.js"></script>``
      - ``"styles/dependencies/hl7-custom"``
+   * - Mermaid 11.15.0, for diagrams
+     - ``<script src="{{content}}/styles/dependencies/mermaid@11.15.0/mermaid.min.js"></script>``
+     - ``"styles/dependencies/mermaid@11.15.0"``
 
 The files of a style
 --------------------
@@ -189,9 +186,8 @@ The placeholders that load files:
 - ``{{style-folder}}``: the folder of your style, e.g. ``styles/MyStyle``.
 - ``{{version}}``: changes whenever your project changes. Add it as ``?v={{version}}`` to your own files, so readers get a new version of them instead of one from their browser cache.
 - ``{{ simplifier-rendering-dependencies }}``: the stylesheets and scripts Simplifier uses to render FHIR content: trees and their filters, tables, questionnaire forms and the versions banner. Put it in the ``<head>``, after jQuery, as Simplifier's scripts use jQuery.
-- ``{{ dynamic:versions-banner }}``: the versions banner of a published guide, usually just above ``{{ page }}``. An older version says so and links to the latest version; the live guide says it is a preview. It needs ``{{ simplifier-rendering-dependencies }}`` to show.
 
-The placeholders for the page and the navigation, such as ``{{ page }}``, ``{{ page-title }}``, ``{{ breadcrumbs }}`` and ``{{ tree-navigation }}``, are listed under :doc:`customize_your_ig`.
+The other placeholders, for the page, the navigation and the versions banner, such as ``{{ page }}``, ``{{ breadcrumbs }}`` and ``{{ dynamic:versions-banner }}``, are listed under :doc:`customize_your_ig`.
 
 settings.style
 --------------

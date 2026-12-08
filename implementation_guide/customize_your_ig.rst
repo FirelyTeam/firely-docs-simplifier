@@ -68,7 +68,7 @@ We do not recommend you alter these unless you have a specific desire to use an 
 * **style-folder** - Provides the folder of your custom style sheet.
 * **version** - Specifies the specific version of you style sheet. By default it will select the latest version. 
 * **simplifier-rendering-dependencies** - Loads the CSS and JavaScript that Simplifier uses to render FHIR content in your guide, such as tree tables. The default styles use it since release 2026.6. If your custom style was copied from a default style before that, you can replace its own references to these files with ``{{ simplifier-rendering-dependencies }}``, so files that Simplifier adds later reach your guide as well. To show :doc:`Mermaid diagrams <simplifierMermaid>` in a custom style, see :ref:`mermaid_custom_style`.
-* **dynamic:versions-banner** - Shows the versions banner of a published guide, usually just above ``{{ page }}``. It needs ``{{ simplifier-rendering-dependencies }}`` to show. The default styles have it since release 2026.7; see :ref:`guide_styles` to add it to a custom style.
+* **dynamic:versions-banner** - Shows the versions banner of a published guide: an older version says so and links to the latest version, and the live guide says it is a preview. Put it where the banner goes, usually just above ``{{ page }}``. Its script comes with ``{{ simplifier-rendering-dependencies }}``, so the template needs that placeholder as well. The default styles have it since release 2026.7; see :ref:`guide_styles` to add it to a custom style.
 
 Consolidated Metadata Table in Implementation Guides
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
