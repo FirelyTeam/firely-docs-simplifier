@@ -121,68 +121,53 @@ The placeholders that load files:
 - ``{{version}}``: changes whenever your project changes. Add it as ``?v={{version}}`` to your own files, so readers get a new version of them instead of one from their browser cache.
 - ``{{ simplifier-rendering-dependencies }}``: the stylesheets and scripts Simplifier uses to render FHIR content: trees and their filters, tables, questionnaire forms and the versions banner. Put it in the ``<head>``, after jQuery, as Simplifier's scripts use jQuery.
 
-The other placeholders are listed below.
+.. _stylesheet_placeholders:
 
 Placeholders
 ~~~~~~~~~~~~
-When you are customizing your stylesheet and editing the master HTML template you will notice we have some placeholders available in our templates. 
 
-We have different types of placeholders.  
+Besides the placeholders that load files, a master template can use these:
 
-Information retrieved from the IG settings:
-""""""""""""""""""""""""""""""""""""""""""""
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
 
-* **guide-title** - Renders the guide title.
-* **guide-version** - Renders the guide version.
-* **guide-fhir-version** - Renders the FHIR version of the IG.
+   * - Placeholder
+     - What it renders
+   * - ``{{ page }}``
+     - The content of the page.
+   * - ``{{ page-with-children }}``
+     - The content of the page. On a page at the third level or deeper, also its child pages below it, with links to them on the left. Two Level Menu and Ballotable use it instead of ``{{ page }}``.
+   * - ``{{ page-title }}``
+     - The title of the page. Also works on a page.
+   * - ``{{ breadcrumbs }}``
+     - The path from the guide's root to the page, as links.
+   * - ``{{ dropdown-navigation }}``
+     - A navigation bar with the guide's folders. A folder with pages becomes a dropdown menu.
+   * - ``{{ dropdown-navigation-with-title }}``
+     - The same navigation bar, with the guide title as a link to the home page on the left.
+   * - ``{{ tree-navigation }}``
+     - The guide's table of contents as a tree, on the left, as in TreeTable.
+   * - ``{{ dynamic:versions-banner }}``
+     - The versions banner of a published guide: an older version says so and links to the latest version, and the live guide says it is a preview. Put it where the banner goes, usually just above ``{{ page }}``. Its script comes with ``{{ simplifier-rendering-dependencies }}``, so the template needs that placeholder as well. The built-in styles have it since release 2026.7; see `Updating an existing custom style`_.
+   * - ``{{ footer }}``
+     - The Simplifier footer, with the HL7 and FHIR trademark notice.
+   * - ``{{ publish-date }}``
+     - The date the guide version was published. Also works on a page.
+   * - ``{{ variable: name }}``, ``{{ pagelink: topic }}``
+     - A variable, and a link to a page, as on a page (see :ref:`ig_page_setup`). The guide's title, version and FHIR version are variables, e.g. ``{{ variable: guide-title }}``. The older ``{{ guide-title }}``, ``{{ guide-version }}`` and ``{{ guide-fhir-version }}`` still work.
 
-Customizable placeholders:
-""""""""""""""""""""""""""
-* **breadcrumbs** - Adds a site-wide table of contents. You can add this in the HTML template on the level of your choice. 
-* **index:root** - Adds the table of content, with the **levels:x** you can determine how much of the sub-sub folders and pages you want in your table. See :ref:`ig_index_widget` for the full set of ``index`` widget options, including ``levels:x``.
+Widgets, such as ``tree`` and ``index``, work on pages only.
 
-
-Internal IG content placeholders:
-""""""""""""""""""""""""""""""""""
-
-
-* **page-title** - Renders page title as specified in the IG's tree table. 
-* **page** - Renders the navigation index on the right side.
-* **page-with-children** - Renders the index tree on the left side. 
-* **footer** - Renders the Simplifier footer at the bottom of your IG pages. 
-  
-Style specific placeholders:
-""""""""""""""""""""""""""""
-
-In your Implementation guide you can select three differerent templates: the Ballotable(work in progress), TreeTable and Two Level Menu. If you have a Team plan and up you can customize these as you see fit. It will be worth noting that there a several placeholders specifically made for these templates. 
-When using the TreeTable:
-
-* **tree-navigation** - Adds a rendering of the tree to the left side of the IG page. 
+TreeTable, with ``{{ tree-navigation }}``:
 
 .. image:: ../images/TreeIg.png
    :scale: 75%
 
-When using the Two Level Menu:
-""""""""""""""""""""""""""""""
-
-* **dropdown-navigation** - Creates a navigation bar with all folders added as items. When a folder has a child page it will render as a dropdown menu. 
-* **dropdown-navigation-with-title** - Creates a navigation bar similar to **dropdown-navigation** and adds the IG title as a 'home' button to the left of the navigation bar as seen in the image below. 
+Two Level Menu, with a dropdown navigation bar:
 
 .. image:: ../images/TwoLevelIg.png
    :scale: 75%
-
-.. _stylesheet_placeholders:
-
-Stylesheet specific placeholders: 
-""""""""""""""""""""""""""""""""""
-We do not recommend you alter these unless you have a specific desire to use an older style sheet for a specific version of your guide. 
-
-* **content** - Provides the api for where we resolve the static files. Default templates are resolved from the webserver file server, if a CSS is available we resolve from there. 
-* **style-folder** - Provides the folder of your custom style sheet.
-* **version** - Specifies the specific version of you style sheet. By default it will select the latest version. 
-* **simplifier-rendering-dependencies** - Loads the CSS and JavaScript that Simplifier uses to render FHIR content in your guide, such as tree tables. The default styles use it since release 2026.6. If your custom style was copied from a default style before that, you can replace its own references to these files with ``{{ simplifier-rendering-dependencies }}``, so files that Simplifier adds later reach your guide as well. To show :doc:`Mermaid diagrams <simplifierMermaid>` in a custom style, see :ref:`mermaid_custom_style`.
-* **dynamic:versions-banner** - Shows the versions banner of a published guide: an older version says so and links to the latest version, and the live guide says it is a preview. Put it where the banner goes, usually just above ``{{ page }}``. Its script comes with ``{{ simplifier-rendering-dependencies }}``, so the template needs that placeholder as well. The default styles have it since release 2026.7; see :ref:`guide_styles` to add it to a custom style.
-
 
 What you can load
 -----------------
