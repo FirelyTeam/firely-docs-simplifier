@@ -94,7 +94,6 @@ Bug fixes
 - Fixed constraints on (All Slices) showing in the slices of the profile that sets them, but not in the slices of a profile derived from it.
 - Fixed the package index of a custom-bake package keeping the empty versions from before package creation filled them in.
 - Fixed the ``Dependencies`` tab not matching a package whose name differs only in case.
-- Fixed ``Create new version`` on a package not showing as disabled for users who can't manage the package.
 
 Simplifier 2026.6, November 3rd, 2026
 -------------------------------------------
