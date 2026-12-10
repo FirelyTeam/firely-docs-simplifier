@@ -149,7 +149,7 @@ Besides the placeholders that load files, a master template can use these:
    * - ``{{ tree-navigation }}``
      - The guide's table of contents as a tree, on the left, as in TreeTable.
    * - ``{{ dynamic:versions-banner }}``
-     - The versions banner of a published guide: an older version says so and links to the latest version, and the live guide says it is a preview. Put it where the banner goes, usually just above ``{{ page }}``. Its script comes with ``{{ simplifier-rendering-dependencies }}``, so the template needs that placeholder as well. The built-in styles have it since release 2026.7; see `Updating an existing custom style`_.
+     - The versions banner of a published guide: an older version says so and links to the latest version, and the live guide says it is a preview. Put it where the banner goes, usually just above ``{{ page }}``. Its script comes with ``{{ simplifier-rendering-dependencies }}``, so the template needs that placeholder as well. An exported guide doesn't show it. The built-in styles have it since release 2026.7; see `Updating an existing custom style`_.
    * - ``{{ footer }}``
      - The Simplifier footer, with the HL7 and FHIR trademark notice.
    * - ``{{ publish-date }}``
