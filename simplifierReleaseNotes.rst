@@ -6,6 +6,95 @@ Release Notes
 This page contains the release notes of simplifier.net.
 
 
+Simplifier 2026.7, December 10th, 2026
+-------------------------------------------
+You can find the related news article on `Simplifier. <https://simplifier.net/organization/firely/news/259>`_
+
+Element filters
+~~~~~~~~~~~~~~~
+
+- The ``Details`` and ``Table`` tabs of a StructureDefinition now have the diff, hybrid and snapshot buttons that the tree on the ``Overview`` tab already had.
+- The tree, ``Details`` and ``Table`` tabs have a new filter menu with six trait filters: mandatory, has binding, defines invariant, must support, is modifier and contains mapping. Selected filters combine, so the rendering shows every element that matches one of them. See :ref:`tree-views`.
+- A new obligations filter shows only the elements an actor has an obligation for, for example the elements a sender SHALL populate. Pick one or more actors and obligation codes; with nothing picked, it shows every element with an obligation. An obligation without an actor counts for every actor. Combined with trait filters, it narrows their result further.
+- In guides, the ``{{tree}}``, ``{{dict}}`` and ``{{table}}`` widgets show the view buttons with ``view-modes`` and the filter menu with ``view-filters``, and start in a view and with filters already selected with ``view-modes-selected`` and ``view-filters-selected``. ``view-filters`` can limit the menu to the trait filters (``default``), the obligations filter (``obligation``) or the guide's own filters (``custom``). These can be set on the widget, in a page header or for the whole guide. See :ref:`ig_rendering_fhir`.
+- Guide authors can define their own filters as FHIRPath expressions in ``custom-view-filters``, in a page header or in ``variables.yaml``. They show up in the filter menu next to the trait filters.
+- The `FHIRPath playground <https://simplifier.net/fhirpath>`_ has a new ``Filtered tree`` tab, to try an expression as a filter on a StructureDefinition before using it in a guide.
+- Filters work for STU3, R4, R4B and R5, on project and package pages.
+- Existing widgets render as before: ``buttons`` and the diff, hybrid and snapshot flags keep working.
+
+Questionnaire rendering
+~~~~~~~~~~~~~~~~~~~~~~~
+
+- The ``Overview`` tab of a Questionnaire now shows the questionnaire tree: its items, collapsible like the profile tree, with the details of each item in the details panel.
+- A new ``Form`` tab shows the Questionnaire as the form it describes. It can be linked to directly with ``/~form``. See :ref:`questionnaire-rendering`.
+- A QuestionnaireResponse now shows as the filled-in form.
+- In guides, ``{{render}}`` shows a Questionnaire as its tree and a QuestionnaireResponse as the filled-in form. The new ``{{form}}`` widget shows a Questionnaire as a form, with ``form-style`` for its look (``cool``, ``formal``, ``none`` or a style of your own), ``buttons`` for the show details button and ``form-details`` to show the details from the start. The guide editor only suggests Questionnaires and QuestionnaireResponses for it. See :ref:`ig_questionnaires`.
+- This works on project and package pages, for STU3, R4, R4B and R5.
+
+Published guides
+~~~~~~~~~~~~~~~~
+
+- Published guides now show a versions banner. An older version says so and links to the latest version and to all versions; the latest version links to all versions; the live guide says it is a preview that may still change. Most built-in styles show it with the new ``{{ dynamic:versions-banner }}`` placeholder. An exported guide doesn't show it.
+- The guide editor now previews a page with the guide's own scripts and styles, so a custom style shows in the preview as it does in the guide.
+- Guides with a custom style now get Simplifier's updated rendering scripts and styles right after a release, instead of up to a week later.
+- In the project editor, the ``settings.style`` file of a custom style now opens as JSON.
+
+.. note::
+   Guides with a custom style need the ``{{ simplifier-rendering-dependencies }}`` placeholder in their master template to show questionnaires and the versions banner, and ``{{ dynamic:versions-banner }}`` where the banner goes. The first one replaces the direct links to Simplifier's ``main.min.css``, ``rendering.min.css``, ``stu3TreeTable.min.js`` and ``baseTreetable.min.js``. See :ref:`Customizable IG design <guide_styles>` for what to update in a custom style.
+
+jQuery 4 and Bootstrap 5
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+- The Simplifier website moved to jQuery 4 and Bootstrap 5, replacing versions with known vulnerabilities. Icons are now Bootstrap Icons. Guide styles are not part of this upgrade.
+
+Security
+~~~~~~~~
+
+- Fixed a second set of issues from our security review: cross-site scripting through user text in several pages and emails, actions that could be triggered from another site, and missing access checks that revealed the names of private projects, files and guides or let a project change another project's data.
+- State-changing actions now require a form post with an antiforgery token, instead of opening a link.
+- An account is locked for 10 minutes after 10 failed logins. Password reset and token refresh are rate limited.
+- Team invitations now expire after one month.
+- ``Fetch from URL`` only downloads from public https addresses, with a limit on size and time.
+- Errors now show a short message with a reference instead of technical details. In guides, a widget shows its error message only for a mistake in its settings.
+- New playground share links use a random code; existing links keep working. A share link only opens in the playground that made it.
+- Private guide pages may no longer be cached by shared caches.
+- The project log records a removed team member by display name instead of email address, and the team member search no longer matches email addresses.
+- ``{{render}}`` now sanitizes narratives, as the ``Narrative`` tab and ``{{narrative}}`` already did.
+- The rendering of resources escapes values taken from the resource, and no longer turns links with unsafe schemes into working links.
+- NuGet and NPM packages have been reviewed and updated to address known vulnerabilities.
+
+Search engines
+~~~~~~~~~~~~~~
+
+- Pages of an older published guide version now point search engines to the default version, so the current version ranks first.
+- Package and package file pages have their own description, canonical link and preview tags, and unlisted and prerelease versions are kept out of search results. A file in an older package version points to the same file in the latest version.
+- Package file pages now use the file path in their address, such as ``/packages/hl7.fhir.r4.core/4.0.1/files/package/searchparameter-patient-identifier.json``. Links with the file id, and resolve links, still work and redirect permanently to it.
+- A package version that does not exist now returns a 404, while the page still shows the closest version with a warning.
+- The sitemap lists published guides and each package once, leaves out unlisted and prerelease versions, and is split into files search engines can read.
+- Search engines no longer crawl the FHIRPath, FQL and snapshot generator tool pages.
+
+Other improvements & maintenance
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- The page of an extension has a new ``Context`` tag next to its type, which lists where the extension may be used.
+- ConceptMaps now render for R5. STU3 and R4 ConceptMaps use the same rendering, which adds group headings, unmapped codes, the target when it is a canonical, and readable relationships and column headers.
+- CapabilityStatements now show combined search parameters.
+- Updated to Firely validator 3.7.0 and Firely .NET SDK 6.9.0. ``htmlChecks()`` on a string, such as the ``rendering-xhtml`` extension, no longer gives false validation errors.
+- The validator now expands ValueSets of up to 600 codes, instead of 400.
+- When canonical pinning fails during a custom bake, the bake now stops and names the file, instead of creating the package.
+- Improved the speed and memory use of profile renderings.
+- The guide editor highlights a page header as YAML.
+
+Bug fixes
+~~~~~~~~~
+
+- Fixed a ValueSet's code system link showing a code from another resource rendered earlier on the same guide page, instead of the code system name.
+- Fixed a StructureDefinition link and the link to one of its elements, for the same canonical, both opening whichever page was resolved first.
+- Fixed a re-sliced slice rendering next to the slice it slices, instead of under it.
+- Fixed constraints on (All Slices) showing in the slices of the profile that sets them, but not in the slices of a profile derived from it.
+- Fixed the package index of a custom-bake package keeping the empty versions from before package creation filled them in.
+- Fixed the ``Dependencies`` tab not matching a package whose name differs only in case.
+
 Simplifier 2026.6, November 3rd, 2026
 -------------------------------------------
 You can find the related news article on `Simplifier. <https://simplifier.net/organization/firely/news/247>`_

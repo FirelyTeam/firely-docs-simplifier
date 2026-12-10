@@ -19,11 +19,84 @@ The YAML header of a page (the part between the ``---`` lines) sets properties t
    ---
 
 - **topic**: a stable name you can link to from other pages (see `Linking to pages`_). Linking by topic keeps working even when the guide is published, exported, or copied.
-- **subject** (or ``name`` / ``canonical``): sets the page's resource scope. When set, the ``tree``, ``xml``, ``json`` (and other) widgets on the page no longer need a canonical parameter, which makes pages much easier to write and maintain. This is especially useful with templating.
+- **canonical**, **subject** or **name**: the resource the page is about, so the widgets on the page need no parameter (see `The page's resource`_).
 - **expand**: ``1``, ``2``, ... expands resource trees to that depth; ``yes`` expands fully. Works for StructureDefinitions and example instances.
 - **lang**: sets the page language; all language-aware renderers pick it up automatically.
 
-Any property that a rendering widget understands (such as ``buttons``, ``diff``, ``hybrid``) can also be set in the header.
+Any property that a rendering widget understands (such as ``view-modes``, ``view-modes-selected``, ``diff``, ``hybrid``, ``view-filters``, ``view-filters-selected``, ``view-filters-selected.obligation.actor``) can also be set in the header. In a widget such a property can stand alone (``{{tree, view-modes, diff}}``). In the header it always needs a value, ``yes`` (or ``no``): ``view-modes:`` or ``view-filters:`` without a value (or with an empty ``{}``) shows an error in the widgets, as on a widget. Several values are separated by spaces, as on a widget; a YAML list only works for the values of the obligations filter's fields, such as ``view-filters-selected.obligation.actor`` (see :ref:`the widget properties <ig_rendering_fhir>`):
+
+::
+
+   ---
+   view-modes: yes
+   view-modes-selected: diff
+   view-filters: yes
+   view-filters-selected: mustsupport binding
+   ---
+
+A property can also hold properties of its own, e.g. the custom filters of the page, which can only be defined in the header or in the guide's ``variables.yaml`` (see :ref:`the widget properties <ig_rendering_fhir>`):
+
+::
+
+   ---
+   custom-view-filters:
+     required:
+       expression: "binding.strength = 'required'"
+       name: required binding
+   ---
+
+The properties of the ``form`` widget, which renders a Questionnaire as a form, work the same way: ``form-style``, ``form-details`` and ``buttons`` in the header apply to every ``form`` widget on the page (see :ref:`the questionnaire widgets <ig_questionnaires>`):
+
+::
+
+   ---
+   form-style: formal
+   form-details: yes
+   ---
+
+.. note::
+
+   A header that is not valid YAML, e.g. with a line ``hybrid`` without a value, is ignored as a whole: none of its properties apply, and the page gives no error.
+
+.. _ig_page_resource:
+
+The page's resource
+~~~~~~~~~~~~~~~~~~~
+
+A page about one profile or one example can name that resource in its header. The widgets on the page then need no parameter: ``{{tree}}``, ``{{json}}`` and the other widgets render the page's resource.
+
+For a profile, give its canonical URL:
+
+::
+
+   ---
+   topic: structuredefinition-ht-blood-pressure
+   canonical: https://fake-acme.org/fhir/StructureDefinition/ht-blood-pressure
+   expand: 2
+   view-modes: yes
+   ---
+
+   {{tree}}
+   {{dict}}
+
+For an example, give its resource type and id:
+
+::
+
+   ---
+   topic: example-ht-blood-pressure-williams-clinic
+   subject: Observation/ht-blood-pressure-williams-clinic
+   expand: yes
+   ---
+
+   {{tree}}
+   {{json}}
+
+- ``canonical``: the canonical URL of a profile, extension, value set or other conformance resource.
+- ``subject``: a resource type and id, such as ``Observation/my-example``. A URL works as well, as a canonical URL.
+- ``name``: the name of a resource.
+
+The resource has to be in the guide's scope. A widget with a parameter of its own, such as ``{{tree:http://hl7.org/fhir/StructureDefinition/Patient}}``, still renders that resource. Naming the resource in the header is what makes templates work: one template, with widgets without a parameter, applied on every page that names its resource (see `Templating`_).
 
 Variables
 ---------
@@ -152,10 +225,6 @@ The ``canonical`` from the call sets the scope for the included page, so ``{{tre
 Templating
 ----------
 
-.. note::
-
-   Templating is a beta feature. Be careful using it in production. It also works for FQL tables, except for FQL tables placed inside custom tables or tabs.
-
 With the ``{{page:}}`` placeholder you can render a hidden page as a template, so all your resource pages share one consistent layout.
 
 1. **Create a hidden template page** (not available in legacy guides) and give it a topic. Use widgets without a scope, for example a tabbed tree/XML/JSON view. The preview on the template page itself shows errors because it has no scope; that is expected and does not affect pages that apply the template.
@@ -166,7 +235,7 @@ With the ``{{page:}}`` placeholder you can render a hidden page as a template, s
       topic: yourTemplatingPage
       ---
 
-2. **Set the scope on each resource page** via its YAML header (``subject``, ``canonical``, or ``name``).
+2. **Set the scope on each resource page** via its YAML header (``subject``, ``canonical``, or ``name``; see `The page's resource`_).
 
 3. **Apply the template** on a resource page with the ``{{page:}}`` placeholder, referencing the template's topic (or its location):
 
@@ -242,3 +311,85 @@ And lists::
    2. Second
 
 For dynamic tables, use :ref:`FQL tables <ig_rendering_fhir>`; for diagrams, see :doc:`PlantUML <simplifierPlantUML>` and :doc:`Mermaid <simplifierMermaid>`.
+
+Numbered headings
+-----------------
+
+You can have Simplifier automatically number every heading in your guide. In the IG editor, open **Settings** (the gear icon) and on the **Settings** tab set **Use numbered headings?** to **Yes**. This numbers all Markdown headings (``#`` through ``######``) throughout the guide.
+
+Numbering is continuous across the whole guide, not per page. Each page first gets a number based on its position in the table of contents (for example ``2.24``), and the headings on that page extend it (``2.24.1``, ``2.24.1.1``, and so on). Folder/index pages number their own headings under a ``.0`` branch (``2.24.0``) so they do not collide with the child pages below them. Pages hidden from the table of contents are skipped.
+
+With numbering enabled, each page may have only one top-level heading. Simplifier shows an inline error if a page has two top-level headings, or a heading above the established top level.
+
+Formatting per page
+~~~~~~~~~~~~~~~~~~~
+
+You can change how numbers are formatted for a page through its YAML header:
+
+::
+
+   ---
+   page-nr-format: Roman
+   page-nr-separator: "."
+   page-nr-casing: Lower
+   ---
+
+- **page-nr-format**: ``Number`` (default), ``Roman``, or ``Alpha``.
+- **page-nr-separator**: the separator between levels (default ``.``).
+- **page-nr-casing**: ``Upper`` (default) or ``Lower`` (applies to Roman and Alpha).
+
+Start numbering on the home page
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+By default the Home folder is the root of your guide, so numbering starts on the first section below it rather than on the home page itself. To have the numbering start at ``1`` on your landing page, move your guide content into a single sub-folder and point the guide's root table of contents at it:
+
+1. Move all guide content out of ``Home/`` into a new folder, for example ``ig/``, and rename the landing page to ``home.page.md``.
+
+2. Point the top-level ``toc.yaml`` at that folder:
+
+   .. code-block:: yaml
+
+      - name: Table of Contents
+        filename: ig
+
+3. In the folder's own ``toc.yaml``, list the pages in order with the home page first:
+
+   .. code-block:: yaml
+
+      - name: Home
+        filename: home.page.md
+      - name: Specification
+        filename: specification
+      - name: Downloads
+        filename: downloads.page.md
+
+4. Add an ``Index.page.md`` in the folder so the root node renders a table of contents:
+
+   .. code-block:: text
+
+      # {{page-title}}
+
+      {{index:children}}
+
+5. Update any internal links (and, if you list one, your downloads package name) to the new path.
+
+This adds one extra navigation item for the root ("Table of Contents") node. Hide it with a CSS rule that matches its link back to the guide root (replace ``ig`` with your folder name):
+
+.. code-block:: CSS
+
+   /* Hide the Table of Contents menu item (links back to the guide root, e.g. .../ig?version=current) */
+   .header .nav.navbar-nav li > a[href$="/ig"],
+   .header .nav.navbar-nav li > a[href*="/ig?"] {
+       display: none !important;
+   }
+
+Searching the guide
+-------------------
+
+Pages can't run scripts, so a search box from another service doesn't work in a guide. Link to the Simplifier search instead, filtered on your guide. The link opens the search on Simplifier, outside the guide:
+
+::
+
+   [Search this guide](https://simplifier.net/search?guide=my-guide-url-key)
+
+Replace ``my-guide-url-key`` with the URL key of your guide, the last part of ``https://simplifier.net/guide/<URL key>``.
