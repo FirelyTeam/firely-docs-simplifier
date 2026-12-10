@@ -28,6 +28,22 @@ The Publish Guide wizard walks you through the options: Public or Private, Read-
 
 See also :ref:`Package Releases <package_releases>` for publishing and distributing the FHIR packages your guide is built on.
 
+.. _versions_banner:
+
+The versions banner
+^^^^^^^^^^^^^^^^^^^
+
+Readers often land on an older version of a guide from a search or a bookmark. A published guide shows a banner at the top of each page that tells them which version they are reading:
+
+- An older version says so, and links to the latest version and to all versions.
+- The latest version links to all versions.
+- The live guide says it is a preview that may still change.
+
+.. image:: ../images/ig-versions-banner-latest.png
+   :alt: The top of a published guide, with the banner: This is the latest published version of the guide. See all versions.
+
+The banner comes with release 2026.7. It is part of the pages of a version when you publish it, so versions published before that release don't show it. An exported guide doesn't show it either. The built-in styles show the banner; a custom style needs the ``{{ dynamic:versions-banner }}`` placeholder (see :ref:`guide_styles`).
+
 .. _link_published_guide:
 
 Link a guide to an existing published guide

@@ -104,6 +104,11 @@ Filters
    {{tree:http://hl7.org/fhir/StructureDefinition/Patient, view-filters, view-filters-selected: mandatory}}
    {{dict:http://hl7.org/fhir/StructureDefinition/Patient, view-filters-selected: mustsupport binding}}
 
+A tree with ``view-modes`` and ``view-filters``, with ``must support`` checked. The last three filters in the menu are the guide's own (see `Custom filters`_).
+
+.. image:: ../images/ig-filter-menu.png
+   :alt: A profile tree in a guide with the obligations, filters and view buttons. The filter menu is open with must support checked; below the built-in filters are the guide's own filters required binding, fixed value and in logical model.
+
 **How filters combine.** The filters in the menu combine with OR: the rendering shows every element that matches at least one of them. With ``mustsupport`` and ``binding`` you see the elements that are must support, have a binding, or both. The obligations filter is the exception: an element has to match it as well, so it narrows what the menu shows (see `Obligations filter`_).
 
 **Which filters the menu offers.** Instead of ``yes``, give ``view-filters`` the filters to offer, separated by a space:
@@ -187,6 +192,11 @@ Profiles can state `obligations <https://hl7.org/fhir/extensions/StructureDefini
 - ``(all)``, first among the actors, when the profile has an obligation without an actor. Such an obligation is for all actors, so it also shows when you check an actor; check ``(all)`` on its own to see only those.
 
 Each shows how many elements it matches in the current view. The obligations filter and the filter menu work together: an element has to match both. In the ``diff`` view only the obligations the profile itself adds count.
+
+The obligations filter with the actor ``ht-patient-app`` checked:
+
+.. image:: ../images/ig-obligations-filter.png
+   :alt: The obligations menu of a profile tree in a guide, with the actor ht-patient-app checked and the obligation codes below it. The tree shows only the elements with an obligation for that actor.
 
 The reader's choice is remembered, as the filter menu's is. On another profile the actors and codes it does not have are left out; when none of the checked actors, or none of the checked codes, is left, the obligations filter starts off.
 
@@ -276,6 +286,11 @@ A Questionnaire or a QuestionnaireResponse (STU3, R4, R4B and R5) renders as it 
    {{render:http://example.org/fhir/Questionnaire/intake}}
    {{form:http://example.org/fhir/Questionnaire/intake}}
    {{form:QuestionnaireResponse/intake-response, buttons}}
+
+A QuestionnaireResponse with ``{{form, buttons}}``, on a page that names it in its header (see :ref:`ig_page_resource`):
+
+.. image:: ../images/ig-form-widget.png
+   :alt: A QuestionnaireResponse in a guide, rendered as the filled-in form, with the show details button.
 
 The ``form`` widget takes three properties:
 

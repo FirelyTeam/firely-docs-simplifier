@@ -44,6 +44,11 @@ Next to the views, the ``filters`` button opens the filter menu:
 - The trait filters: ``mandatory``, ``has binding``, ``defines invariant``, ``must support``, ``is modifier`` and ``contains mapping``. Check one or more to see only the elements with any of them, with the elements above them that lead to them. Each shows how many elements it matches in the current view. In the ``diff`` view a filter matches an element only where the profile itself makes it match, e.g. where it sets must support, not where it inherits it.
 - ``clear`` unchecks everything in the menu.
 
+The ``snap`` view of a profile, with ``must support`` checked:
+
+.. image:: ../images/resource-filter-menu.png
+   :alt: The Overview tab of a profile in the snap view, with the filter menu open and must support checked. The tree shows only the must support elements.
+
 On a profile with `obligations <https://hl7.org/fhir/extensions/StructureDefinition-obligation.html>`__, the ``obligations`` button next to the menu shows only the elements with an obligation, for the actors and obligation codes you check. An obligation without an actor is for all actors: it shows for every actor you check, and ``(all)`` shows only those. The obligations filter and the filter menu work together: an element has to match both. Each value shows how many elements it matches.
 
 Prohibited elements (``max`` set to ``0``), and the elements in them, never match a filter.
@@ -149,6 +154,16 @@ A Questionnaire (STU3, R4, R4B and R5) has two views:
 
 - The ``Overview`` tab shows the tree of its items, with groups you can open and close like the elements of a profile. Hover over an item to see its details in the details panel, such as its link id, type and cardinality, and click it to keep them there.
 - The ``Form`` tab shows the questionnaire as the form it describes, with the browser's own controls, so you can try it out. The ``show details`` button shows the details of each item under it. On a project file you can link to the tab directly by adding ``/~form`` to the page's address.
+
+The ``Overview`` tab of a Questionnaire:
+
+.. image:: ../images/questionnaire-tree.png
+   :alt: The Overview tab of a Questionnaire: the tree of its groups and items, with one item selected and its link id in the details panel.
+
+The ``Form`` tab of the same Questionnaire:
+
+.. image:: ../images/questionnaire-form-tab.png
+   :alt: The Form tab of a Questionnaire, showing its items as a form with numbered groups, text fields, a dropdown and checkboxes.
 
 A QuestionnaireResponse shows on its ``Overview`` tab as the filled-in form, read only, with the same ``show details`` button.
 
