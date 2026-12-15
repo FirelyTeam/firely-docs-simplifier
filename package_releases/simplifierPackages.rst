@@ -70,6 +70,22 @@ The package created with the highest semver will get the tag ``latest`` added to
 
 When a package is created, every resource in it that does not already have a version is given the package version in its ``version`` element.
 
+.. _package_manifest_on_release:
+
+The package manifest
+^^^^^^^^^^^^^^^^^^^^
+
+Every package gets its ``package.json`` from the project's ``package.json``:
+
+* The name, version, description and author you enter when you create the package (and the jurisdiction) replace the values in the project's ``package.json``. Simplifier then saves the result back to the project's ``package.json``.
+* Everything else, including the dependencies, is copied from the project's ``package.json``. A package therefore always has the same dependencies as the project it is created from.
+
+A project can hold only one ``package.json``. Simplifier treats every file named ``package.json``, in any folder, as the project's manifest. If there is more than one, the project's dependencies cannot be read, and package creation fails with *There is more than one package manifest in the project.*
+
+.. note::
+
+    Want to publish packages with different dependencies? Create each package from its own project. If the content comes from one GitHub repository, link each project to it and use :ref:`include/exclude rules <gh_include>` so each project imports only its own files and its own ``package.json``.
+
 
 .. _pin_canonical_references:
 
@@ -138,7 +154,11 @@ See the full :ref:`Bake syntax documentation <bake>` for the script format, all 
 .. image:: ../images/BakeYamlFile.png
    :scale: 75%
 
-When a package.bake.yaml file is available, Simplifier will use that file to determine the content of the package you are creating. 
+When a package.bake.yaml file is available, Simplifier will use that file to determine the content of the package you are creating.
+
+* Simplifier looks for a file whose name ends in ``package.bake.yaml``, in any folder of the project. Keep only one such file per project: if there are more, Simplifier uses one of them and you cannot choose which.
+* Other bake scripts, such as ``my-ig.bake.yaml``, are never used to create a package. You can only test-run them from their own page.
+* The bake script decides which files go into the package, but not its manifest. Simplifier always uses the project's ``package.json``, as described in :ref:`package_manifest_on_release`. If the output of the bake script contains a ``package.json``, it is ignored.
 
 Below you can find an example of how to use the package.bake.yaml file in your own project. 
 
@@ -174,6 +194,8 @@ Below you can find an example of how to use the package.bake.yaml file in your o
     - target: output
 
   # Move the Package Manifest to the /package folder (Mandatory according to the specification)
+  # On Simplifier this step has no effect: the project's package.json is always used.
+  # Keep it if you also bake this script with Firely Terminal.
   manifest:
     - source: input
     - files: package.json

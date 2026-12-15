@@ -50,21 +50,21 @@ It is not possible to upsync to GitHub directly. A workaround would be to sync y
 GitHub Include/Exclude
 ----------------------
 The include/exclude feature allows users to specify the folders or file types that should be fetched from GitHub into Simplifier. This also applies to the folders or file types that you would like to be excluded from the import. You are able to specify these rules right after the initial link to the repository, before the initial import or later by accessing the ``Settings`` option from the ``GitHub`` dropdown menu on the project page.
-By default, everything is included. If include statements are added then everything else (not included in your include statement) will be excluded by default. Simplifier only imports xml, json, images, and markdown file types. Comments are also supported using the "#" character.
+By default, everything is included. If include statements are added then everything else (not included in your include statement) will be excluded by default. Simplifier only imports the file types it knows: FHIR resources (xml and json), markdown, images, css and html, and text formats such as yaml (including bake scripts), FSH, FQL and CQL. Comments are also supported using the "#" character.
 The syntax is the following:
 
   **Include examples**::
   
-    FHIR/IG/*
+    FHIR/IG/**
    
-    *.xml
+    **/*.xml
 
 
   **Exclude examples**::
   
-    !FHIR/*.img
+    !FHIR/**/*.png
    
-    !*.cs
+    !**/*.cs
    
     !FHIR/examples/*
 
@@ -75,25 +75,29 @@ Gitwebhook per Branch
 ---------------------
 For our Team and Enterprise account users, we added the ability to filter files that are synced from GitHub. We followed the .gitignore logic, but expanded it slightly to work from a include perspective as well. After you've set up a GitHub link, you can specify rules to include or exclude certain files or folders from your GitHub repository.
 
-  **Include all files under examples folder**::
+  **Include the files directly in the examples folder**::
   
     resources/examples/*
 
   **Include all files and folders under staging**::
   
-    project/staging/*
+    project/staging/**
 
-  **Include all xml files**::
+  **Include all xml files, in any folder**::
 
-    *.xml
+    **/*.xml
 
-  **Exclude all json files under temp folder**::
+  **Exclude all json files under the temp folder, including its subfolders**::
 
-    !temp/*.json
+    !temp/**/*.json
 
 Note that if you only use exclude patterns (starting with a exclamation mark !), Simplifier will assume you want to include everything but those filters.
 
-You can use the same globbing patterns you are used to in a .gitignore file.
+The patterns look like those in a .gitignore file, but they work differently in three ways:
+
+* ``*`` matches within one folder only, so ``FHIR/*`` does not include ``FHIR/IG/profile.xml``. Use ``**`` to match any number of folders: ``FHIR/**``.
+* A pattern without a folder matches only at the root of the repository: ``*.xml`` includes ``patient.xml``, not ``FHIR/patient.xml``. Use ``**/*.xml`` for every folder.
+* A folder name alone, such as ``FHIR/IG``, matches nothing. Write ``FHIR/IG/**``.
 
 .. _gh_multibranch:
 

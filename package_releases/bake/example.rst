@@ -59,6 +59,10 @@ This is a typical example of a package creation script, with each step explained
      - files: package.json
      - move: /package
 
+.. note::
+
+   This step matters when you bake with Firely Terminal. When you create a package on Simplifier, Simplifier ignores a ``package.json`` in the bake output and always uses the project's own ``package.json``. See :ref:`package_manifest_on_release`.
+
 **7. Adding a package index.** Not all client tools know how to generate an index of your package content, so the FHIR package specification states that a package *should* have an index file to make it easy to assess its contents. We take all files in the output (they are not deleted from the output) and give them to the ``create-package-index`` action, which analyses all resources in the output and generates an index file with metadata about them.
 
 ::
