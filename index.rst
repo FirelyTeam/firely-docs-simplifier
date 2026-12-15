@@ -23,6 +23,7 @@ Below you will find the documentation for the platform.
   :caption: Get started
 
   Simplifier Overview <simplifierIntro>
+  getting_started/simplifier-ig-building-framework
   getting_started/simplifierBrowse
 
 .. toctree::
