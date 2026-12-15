@@ -14,7 +14,7 @@ The Simplifier Implementation Guide Framework brings this work together in one b
 
 .. figure:: ../images/ig-building-cycle.png
    :width: 600px
-   :align: center
+   :figclass: figure-left
    :target: https://www.fire.ly/simplifier-ig-framework
    :alt: The implementation guide building cycle. Prepare: 01 Scope and reuse, 02 Requirements. Model: 03 Logical models, 04 Conformance resources. Specify: 05 IG authoring. Prove: 06 Technical validation, 07 Clinical validation. Release: 08 Package and publish, 09 Implementer testing. Sustain: 10 Maintain and version, which leads into the next release.
 
