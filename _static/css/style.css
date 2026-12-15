@@ -239,3 +239,9 @@ div.wy-menu.rst-pro {
   justify-content: space-between;
   gap: 20px;
 }
+
+/* Left-aligned figure that does not float, so following text stays below it. */
+.rst-content figure.figure-left,
+.rst-content div.figure.figure-left {
+  text-align: left;
+}
